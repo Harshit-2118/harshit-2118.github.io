@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harshit Upadhyay | Orbit</title><meta name="description" content="Harshit Upadhyay — open-source work in Python, scientific computing and ML testing.">
+<style>
+*{box-sizing:border-box}body{background:#030303;color:#f6f6f6;font:16px/1.5 'DejaVu Sans Mono',monospace;margin:0}main{width:min(90%,1200px);margin:24px auto}nav,.bar,form,.links,.tools{display:flex;align-items:center;justify-content:space-between}nav{background:#eee;color:#080808;font:bold 14px monospace;padding:0 10px;min-height:34px}a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:0}a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}nav a,nav button{padding:9px 14px}nav a:hover,nav button:hover{background:black;color:white}section{display:grid;grid-template-columns:45% 55%;align-items:center;margin:3vw 0 4vw}h1{font-size:clamp(46px,6.5vw,88px);letter-spacing:-.045em;line-height:1.03;margin:.34em 0}p{font-size:clamp(16px,1.6vw,21px);margin:1.2em 0 1.8em}.links{justify-content:flex-start;gap:24px}small,.tools,.bar span{font-size:14px;color:#bdbdbd}#target{aspect-ratio:1.4;width:100%}canvas{position:fixed;inset:0;pointer-events:none;z-index:2}#skip{position:fixed;bottom:6%;right:6%;z-index:3}.bar{margin-bottom:19px;font-size:19px}.row{border-top:1px solid #444;display:grid;grid-template-columns:29% auto max-content;padding:18px 0;align-items:center}.row span{color:#ccc}.row:hover{background:#171717;text-decoration:none}.row:hover em{text-decoration:underline}em{font-style:normal}form{background:#1a1a1a;padding:6px 12px;gap:12px;margin-top:26px}input{background:none;border:0;color:white;font:inherit;width:0;flex:1}form button{font-size:14px;color:#ccc}.tools{padding:16px 0}output{display:block;white-space:pre-wrap;margin:10px;overflow-wrap:anywhere}dialog{background:#090909;color:white;border:1px solid #888;padding:28px;width:min(440px,90vw)}dialog::backdrop{background:#000d}dialog a{display:block;margin:20px 0}dialog button{float:right}body:has(dialog[open]) canvas{visibility:hidden}
+@media(max-width:760px){main{margin:14px auto}section{display:flex;flex-direction:column-reverse;align-items:stretch;margin:8px 0 40px}#target{max-width:440px;align-self:center}nav{font-size:12px;padding:0 6px}nav a,nav button{padding:10px 5px}nav i{display:none}h1{font-size:clamp(42px,12vw,65px)}p{margin:16px 0 22px}.links{gap:14px}.bar{font-size:15px}.bar span{font-size:11px}.row{grid-template-columns:auto max-content;font-size:14px;gap:6px}.row span{grid-area:2/1/3/3;font-size:13px}.tools,form button{font-size:12px}form{gap:6px}.links{font-size:15px}}
+</style></head>
+<body><main id="home">
+<nav><strong>HU.EXE</strong><div><a href="#home"><i>F1 </i>HOME</a><a href="#work"><i>F2 </i>PROJECTS</a><button id="reach"><i>F3 </i>CONTACT</button></div></nav>
+<section><div><small>harshit@earth:~$ whoami</small><h1>Harshit<br>Upadhyay</h1><p>I test ML systems and fix bugs<br>in scientific Python libraries.</p><div class="links"><a id="gh" href="https://github.com/Harshit-2118">[ GitHub ↗ ]</a><a id="li" href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">[ LinkedIn ↗ ]</a></div></div><div id="target" aria-label="Rotating ASCII Saturn" role="img"></div></section>
+<div class="bar" id="work">$ git log --oneline <span>SELECTED MERGES / 02</span></div>
+<a class="row" href="https://github.com/pydata/xarray/pull/12038"><b>Xarray &nbsp;#12038</b><span>Handle missing interpolation slices</span><em>[ view PR ↗ ]</em></a>
+<a class="row" href="https://github.com/zarr-developers/zarr-python/pull/4696"><b>Zarr &nbsp;&nbsp;&nbsp;#4696</b><span>Prevent stale reads after deletion</span><em>[ view PR ↗ ]</em></a>
+<output id="log" aria-live="polite"></output><form><label for="cmd">~ $</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"><button type="button" id="help">type help for commands</button></form>
+<div class="tools"><button id="replay">[ replay intro ]</button><button id="pause">[ pause rotation ]</button></div>
+</main><canvas aria-hidden="true"></canvas><button id="skip" hidden>[ skip intro ]</button>
+<dialog><button id="close">[ close ]</button>$ contact<a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">Message me on LinkedIn ↗</a><a href="https://github.com/Harshit-2118">GitHub / Harshit-2118 ↗</a></dialog>
+<script>
+const $=s=>document.querySelector(s), canvas=$('canvas'), c=canvas.getContext('2d'), main=$('main'),skip=$('#skip'),pause=$('#pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),dialog=$('dialog')
+let W,H,r,boot=false,start=0,last=0,paused=reduce.matches,angle=0,points=[],seed=42
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+const {sin,cos,sqrt,atan2,PI}=Math
+function resize(){
+ W=innerWidth;H=innerHeight;let d=Math.min(2,devicePixelRatio)
+ canvas.width=W*d;canvas.height=H*d;canvas.style.width=W+'px';canvas.style.height=H+'px';c.setTransform(d,0,0,d,0,0)
+ r=$('#target').getBoundingClientRect();last=-100
+}
+for(let j=-27;j<=27;j++)for(let i=-60;i<=60;i++){
+ let x=i/58,y=j*1.57/58,u=.94*x-.342*y,v=.342*x+.94*y,R=Math.hypot(u,v*4.7),z=sqrt(.232-u*u-v*v),ring=R>.58&&R<.995&&(v>0||isNaN(z))&&(R<.801||R>.84),star=!ring&&isNaN(z)
+ if(star&&random()>.016)continue
+ points.push({x,y,u,v,z,R,ring,star,lon:atan2(u,z),a:random()*2-1,b:random()*2-1,n:random()})
+}
+function smooth(t){return .5-.5*cos(PI*Math.max(0,Math.min(1,t)))}
+function finish(){boot=false;main.style.opacity=1;main.inert=false;skip.hidden=true;last=-100;try{sessionStorage.orbitVisited='1'}catch{}}
+function play(){scrollTo(0,0);resize();boot=true;start=performance.now();main.inert=true;main.style.opacity=0;skip.hidden=false;last=-100}
+function frame(now){
+ requestAnimationFrame(frame)
+ if(document.hidden)return
+ let ms=now-start
+ if(boot&&ms>=3500)finish()
+ if(!boot&&last>=0&&(paused||now-last<55))return
+ if(!paused&&last>=0)angle+=Math.min(100,now-last)*.00032
+ last=now;c.clearRect(0,0,W,H)
+ let move=boot?smooth((ms-2450)/1050):1
+ let size=Math.min(W*.91,H*1.08,740)*(1-move)+r.width*move
+ let X=W/2*(1-move)+(r.left+r.width/2)*move,Y=H*.46*(1-move)+(r.top+r.height/2)*move
+ if(boot){
+ main.style.opacity=move; c.save()
+ let w=W*smooth(ms/260),h=2+H*smooth((ms-230)/490)
+ if(ms<720){
+ c.shadowBlur=15;c.shadowColor='white';c.fillStyle='rgba(255,255,255,'+(1-smooth((ms-480)/240))+')'
+ for(let k of [-1,1])c.fillRect((W-w)/2,(H+k*h)/2,w,2)
+ c.shadowBlur=0;c.beginPath();c.rect((W-w)/2,(H-h)/2,w,h);c.clip()
+ c.fillStyle='#181818';for(let i=0;i<3000;i++)c.fillRect(Math.random()*W,Math.random()*H,4,1)
+ }
+ }
+ c.font='bold '+(size/71)+'px monospace';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff'
+ for(let p of points){
+ let {x,y,u,v,z,R,ring,star,lon,a,b,n}=p
+ let f=boot?1-smooth((ms-650-a*120)/1550):0,t=f*(2.6+a)
+ let dx=(x*cos(t)-y*sin(t))*(1+f)+a*f,dy=(y*cos(t)+x*sin(t))*(1+f)+b*f*.72
+ let brightness=star?.4:ring?.58+.2*sin(98*R)+.16*sin(15*atan2(v*4.7,u)-angle*4+R*31)+.12*n:
+ (.66-.78*u-.65*v+.46*z)*(.85+.16*sin(44*v+z*5)+.1*sin(118*v)+.16*sin(7*(lon-angle)+20*v+sin(61*v))+.09*cos(23*(lon-angle)+v*61))
+ c.globalAlpha=(.94-.32*f)*(star?.75:1)
+ c.fillText(f>.55?'.':star?n>.87?'+':'.':' .:;=+*x%#@'[Math.max(0,Math.min(10,Math.floor(brightness*11)))],X+dx*size/2.1,Y+dy*size/2.1)
+ }
+ c.globalAlpha=1
+ if(boot){
+ c.restore();c.font='13px monospace';c.textAlign='center';c.fillStyle='rgba(255,255,255,'+smooth((ms-680)/240)*(1-smooth((ms-2440)/300))+')'
+ c.fillText(ms<2160?'[ ACQUIRING ORBIT ]':'[ ORBIT LOCKED ]',W/2,Math.min(H*.84,H*.46+size*.32+25))
+ }
+}
+function toggle(v){paused=v;pause.textContent=paused?'[ resume rotation ]':'[ pause rotation ]';last=-100}
+toggle(paused);pause.onclick=()=>toggle(!paused);skip.onclick=finish;$('#replay').onclick=play
+addEventListener('resize',resize);addEventListener('scroll',()=>{r=$('#target').getBoundingClientRect();last=-100})
+reduce.onchange=()=>{toggle(reduce.matches);if(reduce.matches)finish()}
+resize();let first=true;try{first=!sessionStorage.orbitVisited}catch{}
+if(first&&!paused&&!location.hash)play()
+requestAnimationFrame(frame)
+$('#reach').onclick=()=>dialog.showModal();$('#close').onclick=()=>dialog.close()
+const log=$('#log'),cmd=$('#cmd')
+function run(s){
+ s=s.toLowerCase().trim();cmd.value=''
+ const actions={projects:()=>$('#work').scrollIntoView(),contact:()=>dialog.showModal(),replay:play,pause:()=>toggle(true),resume:()=>toggle(false),clear:()=>log.textContent=''}
+ if(Object.hasOwn(actions,s)){actions[s]();return}
+ const info={help:'whoami  projects  skills  contact  github  linkedin  replay  pause  resume  clear',whoami:'Harshit Upadhyay — Python and ML testing',skills:'Python · regression testing · ML evaluation · scientific computing',github:$('#gh').href,linkedin:$('#li').href}
+ log.textContent='$ '+s+'\n'+(Object.hasOwn(info,s)?info[s]:'Unknown command. Type help.');cmd.focus();cmd.scrollIntoView({block:'nearest'})
+}
+$('form').onsubmit=e=>{e.preventDefault();run(cmd.value)};$('#help').onclick=()=>run('help')
+addEventListener('keydown',e=>{
+ if(boot){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();finish()}return}
+ if(dialog.open)return
+ if(['F1','F2','F3'].includes(e.key)){e.preventDefault();$('nav').querySelectorAll('a,button')[Number(e.key[1])-1].click()}
+})
+</script></body></html>
