@@ -16,16 +16,20 @@ def search(kind,q):
         if page*100>=r['total_count']:return
     raise RuntimeError('Search needs date partitioning')
 def collect():
-    data=api('graphql',{'query':'''{user(login:"Harshit-2118"){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'''})
+    today=datetime.datetime.now(datetime.timezone.utc).date()
+    first=(today-datetime.timedelta(days=29)).isoformat()
+    data=api('graphql',{'variables':{'start':first+'T00:00:00Z','end':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')},'query':'''query($start: DateTime!, $end: DateTime!){user(login:"Harshit-2118"){contributionsCollection(from:$start,to:$end){contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'''})
     days={d['date']:d['contributionCount'] for w in data['data']['user']['contributionsCollection']['contributionCalendar']['weeks'] for d in w['contributionDays']}
-    if len(days)<350:raise ValueError('Incomplete calendar')
+    days={d:n for d,n in days.items() if first<=d<=today.isoformat()}
+    if len(days)!=30:raise ValueError('Incomplete 30-day calendar')
     stats=[];commits=[]
     for name in projects:
         path='repos/'+user+'/'+name
         r=api(path)
         if r['private'] or r['fork']:continue
         stats.append(dict(name=name,stars=r['stargazers_count'],forks=r['forks_count'],language=r['language']))
-        for a in api(path+'/commits?author='+user+'&per_page=5'):
+        for a in api(path+'/commits?author='+user+'&per_page=5&since='+first+'T00:00:00Z'):
+            if a['commit']['committer']['date'][:10]<first:continue
             commits.append(dict(name=name,sha=a['sha'],date=a['commit']['committer']['date'],title=a['commit']['message'].splitlines()[0][:120]))
     credits={}
     def add(pr,role,sha=None):

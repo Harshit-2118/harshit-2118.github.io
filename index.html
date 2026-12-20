@@ -47,11 +47,27 @@ article>div:first-child{padding-right:18px}article h2{line-height:1.4}
 #help{white-space:nowrap}input{min-width:0}#cmd:focus-visible{outline-offset:1px}
 @media(max-width:800px){.ascii{font-size:11px;margin:0 0 12px}.tools{justify-content:flex-start;gap:12px}.bar{row-gap:8px}.jump{gap:0 16px}nav a,nav button{min-height:44px}.links{column-gap:14px}.credit{gap:8px}.credit small{line-height:1.8}.credit small a{min-height:28px}#help{font-size:0}#help:after{content:'help';font-size:14px}#target{overflow:hidden}}
 @media(max-width:400px){.credit{grid-template-columns:1fr}.credit span{grid-row:auto}nav a,nav button{padding-inline:4px}.links{gap:8px;font-size:13px}}
+
+#scrollDays{padding:8px 2px}
+#days{display:grid;grid-template-columns:repeat(30,1fr);gap:5px}
+#days button{min-height:40px;justify-content:center;font:13px monospace;border:1px solid #ffffff26;border-radius:2px}
+#days button:is(:focus,:hover){outline:1px solid white;outline-offset:1px}
+@media(max-width:1050px){#days{grid-template-columns:repeat(15,1fr)}}
+@media(max-width:580px){#days{grid-template-columns:repeat(10,1fr);gap:3px}}
+@media(max-width:340px){#days{grid-template-columns:repeat(6,1fr)}}
+#dayInfo{font-size:14px;color:#ddd}#publicData{margin:18px 0 40px}
+#activity{margin-bottom:12px}.ghcols{display:grid;grid-template-columns:2fr 3fr;gap:6%;margin-top:24px}
+.ghcols h3{font-size:16px;font-weight:400}.ghcols a{padding:12px 0;border-top:1px solid #414141;display:grid;gap:4px;font-size:14px;overflow-wrap:anywhere}.ghcols small{font-size:12px}.credit.auto{overflow-wrap:anywhere}
+form label:after{display:inline-block;content:'';width:.6em;height:1em;background:white;margin-left:9px;vertical-align:middle;animation:blink 1.3s steps(1) infinite}
+form:focus-within label:after{visibility:hidden}input{caret-color:white;caret-shape:block}
+@keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){form label:after{animation:none}}
+@media(max-width:760px){.ghcols{display:block}#stamp{font-size:12px}#dayInfo{font-size:12px}}
+#rain{position:fixed;inset:0;background:#020202;z-index:9}#rain button{position:absolute;bottom:6%;right:6%;background:black;padding:0 14px;z-index:10}
 </style></head>
 <body><a class="skiplink" href="#work">Skip to projects</a><main id="home">
 <nav><strong>HU.EXE</strong><div><a href="#home"><i>F1 </i>HOME</a><a href="#work"><i>F2 </i>PROJECTS</a><button id="reach"><i>F3 </i>CONTACT</button></div></nav>
 <section><div><small>harshit@earth:~$ whoami</small><h1>Harshit<br>Upadhyay</h1><p>I test ML systems and fix bugs<br>in scientific Python libraries.</p><div class="links"><a id="gh" href="https://github.com/Harshit-2118">[ GitHub ↗ ]</a><a id="li" href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">[ LinkedIn ↗ ]</a><a id="cv" href="Harshit-Upadhyay-CV.pdf" download>[ CV ↓ ]</a></div></div><div id="target" aria-label="Rotating ASCII Saturn" role="img"></div></section>
-<div role="navigation" class="jump" aria-label="Portfolio sections"><a href="#about">01 About</a><a href="#work">02 Projects</a><a href="#contributions">03 Open source</a><a href="#experience">04 Experience</a><a href="#research">05 Research</a><a href="#contact">06 Contact</a><a href="#terminal">07 Terminal</a></div>
+<div role="navigation" class="jump" aria-label="Portfolio sections"><a href="#about">01 About</a><a href="#work">02 Projects</a><a href="#activity">03 GitHub</a><a href="#contributions">04 Open source</a><a href="#experience">05 Experience</a><a href="#research">06 Research</a><a href="#contact">07 Contact</a><a href="#terminal">08 Terminal</a></div>
 <h2 class="bar" tabindex="-1" id="about">$ cat about.md <span>BENGALURU / INDIA</span></h2>
 <p class="bio">I’m a computer science and engineering student at CHRIST (Deemed to be University), Bengaluru, graduating in 2028. I’m interested in how ML systems behave when data is messy or compute is limited. I compare language models with simpler baselines, build tools that explain predictions, and turn bugs in Python libraries into regression tests.</p>
 <h2 class="bar" tabindex="-1" id="work">$ ls projects/ <span>FEATURED / 03</span></h2>
@@ -78,7 +94,14 @@ article>div:first-child{padding-right:18px}article h2{line-height:1.4}
    |  &lt; &gt;  |
    |  /_   |
     \     /
-     \___/</pre></div><div><p>I built a command-line tool that inventories cryptographic calls across Python, JavaScript and TypeScript files without running the scanned code.</p><a href="https://github.com/Harshit-2118/quantum-safe">[ source ↗ ]</a><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Source files</li><li>Parse syntax</li><li>Trace calls</li><li>Inventory report</li></ol><figure class="chart"><figcaption>Labeled operations detected</figcaption><div class="measure"><span>Earlier scanner</span><i aria-hidden="true" style="--v:85.71%"></i><b>12 / 14</b></div><div class="measure"><span>Updated scanner</span><i aria-hidden="true" style="--v:100%"></i><b>14 / 14</b></div><footer>Five pinned development examples. The two additional detections came from tracing arguments through JavaScript helpers. This small development set does not establish coverage on unfamiliar codebases.</footer></figure></details></div></article></details><h2 class="bar" tabindex="-1" id="contributions">$ git log --oneline <span>04 MERGED PULL REQUESTS</span></h2><div class="credit"><div><b>Xarray</b><small>PR author · 16 Dec 2026</small></div><span>Preserved entirely missing slices during multidimensional slinear interpolation and added regression tests.</span><a href="https://github.com/pydata/xarray/pull/12038">[ #12038 ↗ ]</a></div><div class="credit"><div><b>Haystack</b><small><a href="https://github.com/deepset-ai/haystack/commit/a8cb552a9e90bc0193f3cd9273738f97eabf3880">Co-author ↗</a> · 9 Dec 2026</small></div><span>Helped fix JSON serialization of Pydantic dates and UUIDs in pipeline snapshots.</span><a href="https://github.com/deepset-ai/haystack/pull/13789">[ #13789 ↗ ]</a></div><div class="credit"><div><b>Sentence Transformers</b><small><a href="https://github.com/huggingface/sentence-transformers/commit/cb0cc45d13e5d89d36546aa56b2ef7dd008af06e">Co-author ↗</a> · 4 Dec 2026</small></div><span>Helped preserve the lowercase setting when a Transformer model is saved and reloaded.</span><a href="https://github.com/huggingface/sentence-transformers/pull/4514">[ #4514 ↗ ]</a></div><div class="credit"><div><b>Zarr</b><small>PR author · 4 Dec 2026</small></div><span>Invalidated cached entries after bulk deletion to prevent stale reads.</span><a href="https://github.com/zarr-developers/zarr-python/pull/4696">[ #4696 ↗ ]</a></div>
+     \___/</pre></div><div><p>I built a command-line tool that inventories cryptographic calls across Python, JavaScript and TypeScript files without running the scanned code.</p><a href="https://github.com/Harshit-2118/quantum-safe">[ source ↗ ]</a><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Source files</li><li>Parse syntax</li><li>Trace calls</li><li>Inventory report</li></ol><figure class="chart"><figcaption>Labeled operations detected</figcaption><div class="measure"><span>Earlier scanner</span><i aria-hidden="true" style="--v:85.71%"></i><b>12 / 14</b></div><div class="measure"><span>Updated scanner</span><i aria-hidden="true" style="--v:100%"></i><b>14 / 14</b></div><footer>Five pinned development examples. The two additional detections came from tracing arguments through JavaScript helpers. This small development set does not establish coverage on unfamiliar codebases.</footer></figure></details></div></article></details><h2 class="bar" tabindex="-1" id="activity">$ gh activity <span>LAST 30 DAYS</span></h2>
+<a href="https://github.com/Harshit-2118"><small id="stamp">View activity on GitHub ↗</small></a>
+<div id="publicData" hidden>
+<div id="count"></div>
+<div id="scrollDays"><div id="days" role="group" aria-label="GitHub calendar. Use arrow keys to explore days."></div></div>
+<output id="dayInfo"></output><small>Brighter days have more contributions. Select a date for its count.</small>
+<div class="ghcols"><div><h3>Project repositories ↗</h3><div id="repos"></div></div><div><h3>Latest project commits · 30 days ↗</h3><div id="recent"></div></div></div></div>
+<h2 class="bar" tabindex="-1" id="contributions">$ git log --oneline <span>04 MERGED PULL REQUESTS</span></h2><output id="split">2 authored / 2 co-authored</output><div id="moreCredits"></div><div class="credit"><div><b>Xarray</b><small>PR author · 16 Dec 2026</small></div><span>Preserved entirely missing slices during multidimensional slinear interpolation and added regression tests.</span><a href="https://github.com/pydata/xarray/pull/12038">[ #12038 ↗ ]</a></div><div class="credit"><div><b>Haystack</b><small><a href="https://github.com/deepset-ai/haystack/commit/a8cb552a9e90bc0193f3cd9273738f97eabf3880">Co-author ↗</a> · 9 Dec 2026</small></div><span>Helped fix JSON serialization of Pydantic dates and UUIDs in pipeline snapshots.</span><a href="https://github.com/deepset-ai/haystack/pull/13789">[ #13789 ↗ ]</a></div><div class="credit"><div><b>Sentence Transformers</b><small><a href="https://github.com/huggingface/sentence-transformers/commit/cb0cc45d13e5d89d36546aa56b2ef7dd008af06e">Co-author ↗</a> · 4 Dec 2026</small></div><span>Helped preserve the lowercase setting when a Transformer model is saved and reloaded.</span><a href="https://github.com/huggingface/sentence-transformers/pull/4514">[ #4514 ↗ ]</a></div><div class="credit"><div><b>Zarr</b><small>PR author · 4 Dec 2026</small></div><span>Invalidated cached entries after bulk deletion to prevent stale reads.</span><a href="https://github.com/zarr-developers/zarr-python/pull/4696">[ #4696 ↗ ]</a></div>
 <h2 class="bar" tabindex="-1" id="experience">$ cat experience.md <span>APR – JUN 2025</span></h2>
 <article><div><h2>Increff</h2><small>Digital Automation Intern<br>Bengaluru, India</small></div><div>
 <p>I built an n8n workflow that used GPT-4o, Claude and Gemini to flag problems in workflow logs. I checked alerts against execution records and removed duplicates before filing Jira issues. Weekly review time fell from 2–3 hours to 15 minutes.</p>
@@ -91,7 +114,7 @@ article>div:first-child{padding-right:18px}article h2{line-height:1.4}
 <output id="log" aria-live="polite"></output><form><label for="cmd">~ $</label><input id="cmd" aria-describedby="hint" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"><button type="button" id="help">type help for commands</button></form>
 <div class="tools"><button id="replay">[ replay intro ]</button><button id="crt" aria-pressed="false">[ CRT off ]</button><button id="pause">[ pause rotation ]</button></div>
 </main><canvas aria-hidden="true"></canvas><button id="skip" hidden>[ skip intro ]</button>
-<dialog aria-label="Contact Harshit Upadhyay"><button id="close">[ close ]</button>$ contact<a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">Message me on LinkedIn ↗</a><a href="https://github.com/Harshit-2118">GitHub / Harshit-2118 ↗</a></dialog>
+<div id="rain" hidden><canvas id="drops" aria-hidden="true"></canvas><button id="endRain">[ exit · Esc ]</button></div><dialog aria-label="Contact Harshit Upadhyay"><button id="close">[ close ]</button>$ contact<a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">Message me on LinkedIn ↗</a><a href="https://github.com/Harshit-2118">GitHub / Harshit-2118 ↗</a></dialog>
 <script>
 const $=s=>document.querySelector(s), canvas=$('canvas'), c=canvas.getContext('2d'), main=$('main'),skip=$('#skip'),pause=$('#pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),dialog=$('dialog')
 let px=0,py=0,tilt=0,pan=0,W,H,r,boot=false,start=0,last=0,paused=reduce.matches,angle=0,points=[],seed=42
@@ -113,7 +136,7 @@ function finish(){boot=false;main.style.opacity=1;main.inert=false;skip.hidden=t
 function play(){scrollTo(0,0);resize();boot=true;start=performance.now();main.inert=true;main.style.opacity=0;skip.hidden=false;last=-100}
 function frame(now){
  requestAnimationFrame(frame)
- if(document.hidden)return
+ if(document.hidden||!rain.hidden)return
  let ms=now-start
  if(boot&&ms>=3500)finish()
  if(!boot&&(r.bottom<0||r.top>H||dialog.open)){if(last!==-2)c.clearRect(0,0,W,H);last=-2;return}
@@ -165,7 +188,22 @@ $('#copy').onclick=async()=>{let url='https://harshit-2118.github.io/';try{await
 function crt(on){document.body.classList.toggle('crt',on);$('#crt').textContent=on?'[ CRT on ]':'[ CRT off ]';$('#crt').setAttribute('aria-pressed',String(on));try{localStorage.orbitCRT=on?'1':'0'}catch{}}
 $('#crt').onclick=()=>crt(!document.body.classList.contains('crt'));try{crt(localStorage.orbitCRT==='1')}catch{}
 const log=$('#log'),cmd=$('#cmd')
-const past=[],names='help whoami about projects contributions experience research cv resume skills contact github linkedin replay pause resume-motion clear history neofetch theme'.split(' ').concat(['theme crt','theme normal'])
+const rain=$('#rain'),drops=$('#drops'),ink=drops.getContext('2d')
+let timer
+function rainEnd(){clearInterval(timer);rain.hidden=true;main.inert=false;cmd.focus()}
+function rainStart(){
+ const w=drops.width=innerWidth,h=drops.height=innerHeight
+ rain.hidden=false;main.inert=true;$('#endRain').focus()
+ const streams=Array.from({length:Math.ceil(w/17)},()=>Math.random()*h)
+ function step(){
+  ink.fillStyle='rgba(0,0,0,.13)';ink.fillRect(0,0,w,h);ink.font='14px monospace'
+  streams.forEach((y,i)=>{ink.fillStyle=i%3?'#bbb':'#fff';ink.fillText('01#*+%$@:.'.charAt(Math.floor(Math.random()*10)),17*i,y);streams[i]=y>h+100?-Math.random()*150:y+16})
+ }
+ for(let i=0;i<18;i++)step()
+ if(!reduce.matches)timer=setInterval(step,72)
+}
+$('#endRain').onclick=rainEnd
+const past=[],names='help whoami about projects contributions experience research cv resume skills contact github linkedin replay pause resume-motion clear history neofetch activity matrix theme'.split(' ').concat(['theme crt','theme normal'])
 let pos=0,draft=''
 cmd.onkeydown=e=>{
  if(e.key==='Tab'&&!e.shiftKey&&cmd.value.trim()){
@@ -182,15 +220,16 @@ function run(s){
  if(s==='theme crt'||s==='theme normal')crt(s==='theme crt')
  if(s==='sudo hire-me'){$('#reach').click();return}
  if(s==='42'){log.textContent='42 — Signal received. Welcome, hitchhiker.';return}
- const actions={about:()=>$('#about').scrollIntoView(),research:()=>$('#research').scrollIntoView(),experience:()=>$('#experience').scrollIntoView(),cv:()=>$('#cv').click(),resume:()=>$('#cv').click(),contributions:()=>$('#contributions').scrollIntoView(),projects:()=>$('#work').scrollIntoView(),contact:()=>dialog.showModal(),replay:play,pause:()=>toggle(true),'resume-motion':()=>toggle(false),clear:()=>log.textContent=''}
+ const actions={activity:()=>{$('#activity').focus();$('#activity').scrollIntoView()},matrix:rainStart,about:()=>$('#about').scrollIntoView(),research:()=>$('#research').scrollIntoView(),experience:()=>$('#experience').scrollIntoView(),cv:()=>$('#cv').click(),resume:()=>$('#cv').click(),contributions:()=>$('#contributions').scrollIntoView(),projects:()=>$('#work').scrollIntoView(),contact:()=>dialog.showModal(),replay:play,pause:()=>toggle(true),'resume-motion':()=>toggle(false),clear:()=>log.textContent=''}
  if(Object.hasOwn(actions,s)){actions[s]();const dest=$(s==='projects'?'#work':'#'+(s==='about'||s==='experience'||s==='research'||s==='contributions'?s:'cmd'));if(dest!==cmd)dest.focus();return}
- const info={help:names.join('  ')+'\nHidden signal: try 42.',history:past.map((v,i)=>(i+1)+'  '+v).join('\n'),theme:'theme crt  /  theme normal','theme crt':'CRT enabled','theme normal':'CRT disabled',neofetch:['    .---.     Harshit Upadhyay','  _/ ### \_   Bengaluru, India',' (___===___)  Python + ML evaluation','   \___/     4 merged PRs','             2 authored / 2 co-authored'].join('\n'),whoami:'Harshit Upadhyay — Python and ML testing',skills:'Python · regression testing · ML evaluation · scientific computing',github:$('#gh').href,linkedin:$('#li').href}
+ const info={help:names.join('  ')+'\nHidden signal: try 42.',history:past.map((v,i)=>(i+1)+'  '+v).join('\n'),theme:'theme crt  /  theme normal','theme crt':'CRT enabled','theme normal':'CRT disabled',neofetch:['    .---.     Harshit Upadhyay','  _/ ### \\_   Bengaluru, India',' (___===___)  Python + ML evaluation','   \\___/     '+$('#contributions span').textContent.toLowerCase(),'             '+$('#split').textContent].join('\n'),whoami:'Harshit Upadhyay — Python and ML testing',skills:'Python · regression testing · ML evaluation · scientific computing',github:$('#gh').href,linkedin:$('#li').href}
  log.textContent='$ '+s+'\n'+(Object.hasOwn(info,s)?info[s]:'Unknown command. Type help.');cmd.focus();log.scrollIntoView({block:'nearest'})
 }
 $('form').onsubmit=e=>{e.preventDefault();run(cmd.value)};$('#help').onclick=()=>run('help')
 addEventListener('keydown',e=>{
+ if(!rain.hidden){if(e.key==='Escape'){e.preventDefault();rainEnd()}return}
  if(boot){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();finish()}return}
  if(dialog.open)return
  if(['F1','F2','F3'].includes(e.key)){e.preventDefault();$('nav').querySelectorAll('a,button')[Number(e.key[1])-1].click()}
 })
-</script></body></html>
+</script><script src="activity.js"></script></body></html>
