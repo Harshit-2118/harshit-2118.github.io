@@ -1,1 +1,16 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://harshit-2118.github.io/</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://harshit-2118.github.io/</loc></url>
+<url><loc>https://harshit-2118.github.io/projects/llm-budget-lab/</loc></url>
+<url><loc>https://harshit-2118.github.io/projects/reviewsense-imdb/</loc></url>
+<url><loc>https://harshit-2118.github.io/projects/ipo-analysis/</loc></url>
+<url><loc>https://harshit-2118.github.io/projects/quasi-hex-project/</loc></url>
+<url><loc>https://harshit-2118.github.io/projects/quantum-safe/</loc></url>
+<url><loc>https://harshit-2118.github.io/open-source/</loc></url>
+<url><loc>https://harshit-2118.github.io/research/</loc></url>
+<url><loc>https://harshit-2118.github.io/notes/onnx/</loc></url>
+<url><loc>https://harshit-2118.github.io/notes/zarr/</loc></url>
+<url><loc>https://harshit-2118.github.io/notes/lowercase/</loc></url>
+<url><loc>https://harshit-2118.github.io/notes/routing/</loc></url>
+<url><loc>https://harshit-2118.github.io/notes/</loc></url>
+</urlset>
