@@ -63,7 +63,7 @@ form:focus-within label:after{visibility:hidden}input{caret-color:white;caret-sh
 @keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){form label:after{animation:none}}
 @media(max-width:760px){.ghcols{display:block}#stamp{font-size:12px}#dayInfo{font-size:12px}}
 #rain{position:fixed;inset:0;background:#020202;z-index:9}#rain button{position:absolute;bottom:6%;right:6%;background:black;padding:0 14px;z-index:10}
-</style></head>
+</style><link rel="stylesheet" href="space.css"></head>
 <body><a class="skiplink" href="#work">Skip to projects</a><main id="home">
 <nav><strong>HU.EXE</strong><div><a href="#home"><i>F1 </i>HOME</a><a href="#work"><i>F2 </i>PROJECTS</a><button id="reach"><i>F3 </i>CONTACT</button></div></nav>
 <section><div><small>harshit@earth:~$ whoami</small><h1>Harshit<br>Upadhyay</h1><p>I test ML systems and fix bugs<br>in scientific Python libraries.</p><div class="links"><a id="gh" href="https://github.com/Harshit-2118">[ GitHub ↗ ]</a><a id="li" href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">[ LinkedIn ↗ ]</a><a id="cv" href="Harshit-Upadhyay-CV.pdf" download>[ CV ↓ ]</a></div></div><div id="target" aria-label="Rotating ASCII Saturn" role="img"></div></section>
@@ -71,30 +71,11 @@ form:focus-within label:after{visibility:hidden}input{caret-color:white;caret-sh
 <h2 class="bar" tabindex="-1" id="about">$ cat about.md <span>BENGALURU / INDIA</span></h2>
 <p class="bio">I’m a computer science and engineering student at CHRIST (Deemed to be University), Bengaluru, graduating in 2028. I’m interested in how ML systems behave when data is messy or compute is limited. I compare language models with simpler baselines, build tools that explain predictions, and turn bugs in Python libraries into regression tests.</p>
 <h2 class="bar" tabindex="-1" id="work">$ ls projects/ <span>FEATURED / 03</span></h2>
-<article><div><h2>LLM Budget Lab</h2><pre aria-hidden="true" class="ascii">  o--o--o     /77/
-  | /| /|   ./
-  o--o--o--&lt;
-  |/ |/ |   \.
-  o--o--o     /01/</pre><small>PyTorch · LoRA · BANKING77</small></div><div><p>When is a larger model worth the extra inference cost? On 2,246 exploratory banking queries, routing uncertain predictions from MiniLM to Qwen improved macro accuracy by just 0.17 percentage points on average.</p><div class="links"><a href="https://github.com/Harshit-2118/llm-budget-lab">[ experiments ↗ ]</a><a href="https://github.com/Harshit-2118/llm-budget-lab/blob/main/docs/CPU_DEMO.md">[ CPU demo guide ↗ ]</a></div><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Banking query</li><li>MiniLM</li><li>Low confidence? Ask Qwen</li><li>Intent label</li></ol><figure class="chart"><figcaption>Macro accuracy · lexical sampling</figcaption><div class="measure"><span>MiniLM</span><i aria-hidden="true" style="--v:84.04%"></i><b>84.04%</b></div><div class="measure"><span>Qwen LoRA</span><i aria-hidden="true" style="--v:70.88%"></i><b>70.88%</b></div><div class="measure"><span>Routed</span><i aria-hidden="true" style="--v:84.24%"></i><b>84.24%</b></div><footer>One subset of 1,232 training examples. The router sent 7.21% of queries to Qwen. These 2,246 exploratory queries came from training data. The official test set was held back.</footer></figure></details></div></article>
-<article><div><h2>ReviewSense</h2><pre aria-hidden="true" class="ascii"> .-----------.
- | + + - + + |
- |  :  )     |
- &#x27;---. .-----&#x27;
-      V</pre><small>scikit-learn · LIME · Streamlit</small></div><div><p>See which words shift a movie review from negative to positive. My sentiment classifier reached 90.55% accuracy on 25,000 IMDb reviews and 90.51% after removing overlaps with training data.</p><div class="links"><a href="https://reviewsense-imdb.streamlit.app/">[ try demo ↗ ]</a><a href="https://github.com/Harshit-2118/ReviewSense-IMDB">[ source ↗ ]</a></div><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Clean review</li><li>TF-IDF features</li><li>Calibrated SVM</li><li>Sentiment + LIME explanation</li></ol><figure class="chart"><figcaption>IMDb accuracy · overlap check</figcaption><div class="measure"><span>All 25,000</span><i aria-hidden="true" style="--v:90.55%"></i><b>90.55%</b></div><div class="measure"><span>Filtered 24,877</span><i aria-hidden="true" style="--v:90.51%"></i><b>90.51%</b></div><footer>The classifier got 22,638 reviews right on the full test set. Removing exact matches after text cleaning changed accuracy by 0.04 percentage points.</footer></figure></details></div></article>
-<article><div><h2>IPO Atlas</h2><pre aria-hidden="true" class="ascii">            /+
-     /\    /
-    /  \__/
- __/...........
-  24   25   26</pre><small>Python · Ridge regression</small></div><div><p>How well does subscription demand predict listing gains? In a retrospective backtest on 98 Indian IPOs, ridge regression reduced mean absolute error by 28.6% against a training-median forecast.</p><div class="links"><a href="https://ipo-atlas-harshit.onrender.com">[ try demo ↗ ]</a><a href="https://github.com/Harshit-2118/IPO-Analysis">[ source ↗ ]</a></div><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Subscription data + issue terms</li><li>Ridge regression</li><li>Listing gain estimate</li><li>Compare with actual gain</li></ol><figure class="chart"><figcaption>Mean absolute error · percentage points, lower is better</figcaption><div class="measure"><span>Median baseline</span><i aria-hidden="true" style="--v:87.52%"></i><b>21.88</b></div><div class="measure"><span>Ridge</span><i aria-hidden="true" style="--v:62.48%"></i><b>15.62</b></div><footer>Scale from 0 to 25 percentage points. I trained on 23 listings from 2024 and calibrated intervals on 39 from 2025. Ridge beat the baseline on 62 of 98 listings in 2026.</footer></figure></details></div></article>
+<article><div><h2>LLM Budget Lab</h2><pre aria-hidden="true" class="ascii"><span style="--line:0">  o----o----o</span><span style="--line:1">  | \ /| \ /|    /01</span><span style="--line:2">  o--+-o--+-o---&lt;</span><span style="--line:3">  | / \| / \|    \77</span><span style="--line:4">  o----o----o</span></pre><small>PyTorch · LoRA · BANKING77</small></div><div><p>When is a larger model worth the extra inference cost? On 2,246 exploratory banking queries, routing uncertain predictions from MiniLM to Qwen improved macro accuracy by just 0.17 percentage points on average.</p><div class="links"><a href="https://github.com/Harshit-2118/llm-budget-lab">[ experiments ↗ ]</a><a href="https://github.com/Harshit-2118/llm-budget-lab/blob/main/docs/CPU_DEMO.md">[ CPU demo guide ↗ ]</a></div><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Banking query</li><li>MiniLM</li><li>Low confidence? Ask Qwen</li><li>Intent label</li></ol><figure class="chart"><figcaption>Macro accuracy · lexical sampling</figcaption><div class="measure"><span>MiniLM</span><i aria-hidden="true" style="--v:84.04%"></i><b>84.04%</b></div><div class="measure"><span>Qwen LoRA</span><i aria-hidden="true" style="--v:70.88%"></i><b>70.88%</b></div><div class="measure"><span>Routed</span><i aria-hidden="true" style="--v:84.24%"></i><b>84.24%</b></div><footer>One subset of 1,232 training examples. The router sent 7.21% of queries to Qwen. These 2,246 exploratory queries came from training data. The official test set was held back.</footer></figure></details></div></article>
+<article><div><h2>ReviewSense</h2><pre aria-hidden="true" class="ascii"><span style="--line:0">      :      .</span><span style="--line:1">   .  |  .   |   .</span><span style="--line:2"> . | :| || : | . |</span><span style="--line:3">-|-| || || |:| | |--</span><span style="--line:4"> &#x27; |  |  &#x27; | | &#x27; &#x27;</span><span style="--line:5">   &#x27;  :    &#x27; :</span></pre><small>scikit-learn · LIME · Streamlit</small></div><div><p>See which words shift a movie review from negative to positive. My sentiment classifier reached 90.55% accuracy on 25,000 IMDb reviews and 90.51% after removing overlaps with training data.</p><div class="links"><a href="https://reviewsense-imdb.streamlit.app/">[ try demo ↗ ]</a><a href="https://github.com/Harshit-2118/ReviewSense-IMDB">[ source ↗ ]</a></div><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Clean review</li><li>TF-IDF features</li><li>Calibrated SVM</li><li>Sentiment + LIME explanation</li></ol><figure class="chart"><figcaption>IMDb accuracy · overlap check</figcaption><div class="measure"><span>All 25,000</span><i aria-hidden="true" style="--v:90.55%"></i><b>90.55%</b></div><div class="measure"><span>Filtered 24,877</span><i aria-hidden="true" style="--v:90.51%"></i><b>90.51%</b></div><footer>The classifier got 22,638 reviews right on the full test set. Removing exact matches after text cleaning changed accuracy by 0.04 percentage points.</footer></figure></details></div></article>
+<article><div><h2>IPO Atlas</h2><pre aria-hidden="true" class="ascii"><span style="--line:0">              .##</span><span style="--line:1">         .#   |##</span><span style="--line:2">      .  ## | ##|</span><span style="--line:3">   #  #| ## # ##|</span><span style="--line:4">  |#| ## ## # ##|</span><span style="--line:5">--+--------------</span></pre><small>Python · Ridge regression</small></div><div><p>How well does subscription demand predict listing gains? In a retrospective backtest on 98 Indian IPOs, ridge regression reduced mean absolute error by 28.6% against a training-median forecast.</p><div class="links"><a href="https://ipo-atlas-harshit.onrender.com">[ try demo ↗ ]</a><a href="https://github.com/Harshit-2118/IPO-Analysis">[ source ↗ ]</a></div><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Subscription data + issue terms</li><li>Ridge regression</li><li>Listing gain estimate</li><li>Compare with actual gain</li></ol><figure class="chart"><figcaption>Mean absolute error · percentage points, lower is better</figcaption><div class="measure"><span>Median baseline</span><i aria-hidden="true" style="--v:87.52%"></i><b>21.88</b></div><div class="measure"><span>Ridge</span><i aria-hidden="true" style="--v:62.48%"></i><b>15.62</b></div><footer>Scale from 0 to 25 percentage points. I trained on 23 listings from 2024 and calibrated intervals on 39 from 2025. Ridge beat the baseline on 62 of 98 listings in 2026.</footer></figure></details></div></article>
 <details><summary>More projects (2)</summary>
-<article><div><h2>Quasi-Hex</h2><pre aria-hidden="true" class="ascii">    __    __
- __/  \__/  \__
-/  \__/+ \__/  \
-\__/  \__/  \__/</pre></div><div><p>I built a reversible three-word address system for 6.8 trillion grid cells and measured how GPS drift affects time spent in each cell.</p><a href="https://github.com/Harshit-2118/quasi-hex-project">[ source ↗ ]</a><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>GPS fixes</li><li>Motion detector</li><li>Cell switching</li><li>Dwell time</li></ol><figure class="chart"><figcaption>Walking cell dwell error · lower is better</figcaption><div class="measure"><span>Quasi-Hex</span><i aria-hidden="true" style="--v:39.05%"></i><b>39.05%</b></div><div class="measure"><span>H3 r13</span><i aria-hidden="true" style="--v:55.03%"></i><b>55.03%</b></div><div class="measure"><span>H3 r12</span><i aria-hidden="true" style="--v:20.71%"></i><b>20.71%</b></div><footer>Two phones on one route. The coarser H3 r12 grid had the lowest dwell error. Cell sizes and boundaries differ, so the choice depends on the spatial detail needed.</footer></figure></details></div></article><article><div><h2>QuantumSafe Scanner</h2><pre aria-hidden="true" class="ascii">   .-------.
-   |  &lt; &gt;  |
-   |  /_   |
-    \     /
-     \___/</pre></div><div><p>I built a command-line tool that inventories cryptographic calls across Python, JavaScript and TypeScript files without running the scanned code.</p><a href="https://github.com/Harshit-2118/quantum-safe">[ source ↗ ]</a><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Source files</li><li>Parse syntax</li><li>Trace calls</li><li>Inventory report</li></ol><figure class="chart"><figcaption>Labeled operations detected</figcaption><div class="measure"><span>Earlier scanner</span><i aria-hidden="true" style="--v:85.71%"></i><b>12 / 14</b></div><div class="measure"><span>Updated scanner</span><i aria-hidden="true" style="--v:100%"></i><b>14 / 14</b></div><footer>Five pinned development examples. The two additional detections came from tracing arguments through JavaScript helpers. This small development set does not establish coverage on unfamiliar codebases.</footer></figure></details></div></article></details><h2 class="bar" tabindex="-1" id="activity">$ gh activity <span>LAST 30 DAYS</span></h2>
+<article><div><h2>Quasi-Hex</h2><pre aria-hidden="true" class="ascii"><span style="--line:0">    ___     ___</span><span style="--line:1"> __/   \___/   \__</span><span style="--line:2">/  \___/ + \___/  \</span><span style="--line:3">\__/   \___/   \__/</span><span style="--line:4">   \___/   \___/</span></pre></div><div><p>I built a reversible three-word address system for 6.8 trillion grid cells and measured how GPS drift affects time spent in each cell.</p><a href="https://github.com/Harshit-2118/quasi-hex-project">[ source ↗ ]</a><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>GPS fixes</li><li>Motion detector</li><li>Cell switching</li><li>Dwell time</li></ol><figure class="chart"><figcaption>Walking cell dwell error · lower is better</figcaption><div class="measure"><span>Quasi-Hex</span><i aria-hidden="true" style="--v:39.05%"></i><b>39.05%</b></div><div class="measure"><span>H3 r13</span><i aria-hidden="true" style="--v:55.03%"></i><b>55.03%</b></div><div class="measure"><span>H3 r12</span><i aria-hidden="true" style="--v:20.71%"></i><b>20.71%</b></div><footer>Two phones on one route. The coarser H3 r12 grid had the lowest dwell error. Cell sizes and boundaries differ, so the choice depends on the spatial detail needed.</footer></figure></details></div></article><article><div><h2>QuantumSafe Scanner</h2><pre aria-hidden="true" class="ascii"><span style="--line:0">    .---------.</span><span style="--line:1">    |  &lt; / &gt;  |</span><span style="--line:2">    |   [#]   |</span><span style="--line:3">     \   |   /</span><span style="--line:4">      \_____/</span><span style="--line:5">         V</span></pre></div><div><p>I built a command-line tool that inventories cryptographic calls across Python, JavaScript and TypeScript files without running the scanned code.</p><a href="https://github.com/Harshit-2118/quantum-safe">[ source ↗ ]</a><details class="report"><summary>Architecture &amp; benchmark</summary><ol class="flow" aria-label="Processing steps"><li>Source files</li><li>Parse syntax</li><li>Trace calls</li><li>Inventory report</li></ol><figure class="chart"><figcaption>Labeled operations detected</figcaption><div class="measure"><span>Earlier scanner</span><i aria-hidden="true" style="--v:85.71%"></i><b>12 / 14</b></div><div class="measure"><span>Updated scanner</span><i aria-hidden="true" style="--v:100%"></i><b>14 / 14</b></div><footer>Five pinned development examples. The two additional detections came from tracing arguments through JavaScript helpers. This small development set does not establish coverage on unfamiliar codebases.</footer></figure></details></div></article></details><h2 class="bar" tabindex="-1" id="activity">$ gh activity <span>LAST 30 DAYS</span></h2>
 <a href="https://github.com/Harshit-2118"><small id="stamp">View activity on GitHub ↗</small></a>
 <div id="publicData" hidden>
 <div id="count"></div>
@@ -111,24 +92,29 @@ form:focus-within label:after{visibility:hidden}input{caret-color:white;caret-sh
 <h2 class="bar" tabindex="-1" id="contact">$ contact <span>BENGALURU / IST</span></h2>
 <article><div><h2>Get in touch</h2><small>Harshit Upadhyay</small></div><div><p>Working on model evaluation, Python libraries or a stubborn regression? Send me a message on LinkedIn or find my code on GitHub.</p><div class="links"><a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">[ Message on LinkedIn ↗ ]</a><a href="https://github.com/Harshit-2118">[ GitHub ↗ ]</a><button id="copy">[ Copy portfolio link ]</button></div><small id="notice" role="status"></small></div></article>
 <h2 class="bar" tabindex="-1" id="terminal">$ terminal <span>LOCAL SESSION</span></h2><small id="hint">Try neofetch or theme crt. Use ↑ ↓ for history and Tab to finish a command.</small>
+<div class="sceneButtons"><button data-scene="blackhole">[ blackhole ]</button><button data-scene="landscape">[ landscape ]</button><button id="fetchBtn">[ neofetch ]</button></div>
+<div id="profileArt" hidden><canvas id="tiny" aria-hidden="true"></canvas><div><strong>Harshit Upadhyay</strong><p><b>focus</b>ML evaluation + open source</p><p><b>stack</b>Python / PyTorch / scikit-learn</p><p><b>merged</b><span id="summaryPR"></span></p><p><b>location</b>Bengaluru, India</p></div></div>
 <output id="log" aria-live="polite"></output><form><label for="cmd">~ $</label><input id="cmd" aria-describedby="hint" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command"><button type="button" id="help">type help for commands</button></form>
 <div class="tools"><button id="replay">[ replay intro ]</button><button id="crt" aria-pressed="false">[ CRT off ]</button><button id="pause">[ pause rotation ]</button></div>
-</main><canvas aria-hidden="true"></canvas><button id="skip" hidden>[ skip intro ]</button>
+</main><canvas id="planet" aria-hidden="true"></canvas><button id="skip" hidden>[ skip intro ]</button>
 <div id="rain" hidden><canvas id="drops" aria-hidden="true"></canvas><button id="endRain">[ exit · Esc ]</button></div><dialog aria-label="Contact Harshit Upadhyay"><button id="close">[ close ]</button>$ contact<a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">Message me on LinkedIn ↗</a><a href="https://github.com/Harshit-2118">GitHub / Harshit-2118 ↗</a></dialog>
+<dialog id="scene" aria-labelledby="titleScene"><header><strong id="titleScene">ORBIT</strong><button id="sceneClose">[ exit · Esc ]</button></header><canvas id="vista" aria-hidden="true"></canvas><footer><button data-scene="blackhole">[ blackhole ]</button><button data-scene="landscape">[ landscape ]</button></footer></dialog>
+<script src="space.js"></script>
 <script>
-const $=s=>document.querySelector(s), canvas=$('canvas'), c=canvas.getContext('2d'), main=$('main'),skip=$('#skip'),pause=$('#pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),dialog=$('dialog')
-let px=0,py=0,tilt=0,pan=0,W,H,r,boot=false,start=0,last=0,paused=reduce.matches,angle=0,points=[],seed=42
+const $=s=>document.querySelector(s), canvas=$('#planet'), c=canvas.getContext('2d'), main=$('main'),skip=$('#skip'),pause=$('#pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),dialog=$('dialog[aria-label]')
+const space=window.spaceArt;let px=0,py=0,tilt=0,pan=0,W,H,r,boot=false,start=0,last=0,paused=reduce.matches,angle=0,points=[],seed=42
 function random(){seed=seed*16807%2147483647;return seed/2147483647}
-const {sin,cos,sqrt,atan2,PI}=Math
+const {sin,cos,sqrt,atan2,PI,exp,hypot}=Math
 function resize(){
  W=innerWidth;H=innerHeight;let d=Math.min(W<760?1.5:2,devicePixelRatio)
  canvas.width=W*d;canvas.height=H*d;canvas.style.width=W+'px';canvas.style.height=H+'px';c.setTransform(d,0,0,d,0,0)
  r=$('#target').getBoundingClientRect();last=-100
 }
-for(let j=-27;j<=27;j++)for(let i=-60;i<=60;i++){
- let x=i/58,y=j*1.57/58,u=.94*x-.342*y,v=.342*x+.94*y,R=Math.hypot(u,v*4.7),z=sqrt(.232-u*u-v*v),ring=R>.58&&R<.995&&(v>0||isNaN(z))&&(R<.801||R>.84),star=!ring&&isNaN(z)
- if(innerWidth<600&&j%2&&i%2)continue
- if(star&&random()>.016)continue
+const res=innerWidth<620?55:79
+for(let j=-Math.ceil(res*.47);j<=res*.47;j++)for(let i=-res;i<=res;i++){
+ let x=i/res,y=j*1.57/res,u=.94*x-.342*y,v=.342*x+.94*y,R=Math.hypot(u,v*4.8),z=sqrt(.232-u*u-v*v),ring=R>.58&&R<.995&&(v>0||isNaN(z))&&(R<.801||R>.84),star=!ring&&isNaN(z)
+
+ if(star&&random()>.006)continue
  points.push({x,y,u,v,z,R,ring,star,lon:atan2(u,z),a:random()*2-1,b:random()*2-1,n:random()})
 }
 function smooth(t){return .5-.5*cos(PI*Math.max(0,Math.min(1,t)))}
@@ -136,7 +122,7 @@ function finish(){boot=false;main.style.opacity=1;main.inert=false;skip.hidden=t
 function play(){scrollTo(0,0);resize();boot=true;start=performance.now();main.inert=true;main.style.opacity=0;skip.hidden=false;last=-100}
 function frame(now){
  requestAnimationFrame(frame)
- if(document.hidden||!rain.hidden)return
+ if(document.hidden||!rain.hidden||$('#scene').open)return
  let ms=now-start
  if(boot&&ms>=3500)finish()
  if(!boot&&(r.bottom<0||r.top>H||dialog.open)){if(last!==-2)c.clearRect(0,0,W,H);last=-2;return}
@@ -157,16 +143,21 @@ function frame(now){
  c.fillStyle='#181818';for(let i=0;i<3000;i++)c.fillRect(Math.random()*W,Math.random()*H,4,1)
  }
  }
- c.font='bold '+(size/71)+'px monospace';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff'
- if(!boot){c.save();c.translate(X+pan,Y);c.rotate(tilt);c.translate(-X,-Y)}
+ c.font='bold '+(size/(res*1.21))+'px monospace';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#fff'
+ const stillness=space.idle(),[mx,my]=space.pointer
+ if(!boot){c.save();c.translate(X+pan+stillness*5*sin(angle*.83),Y+stillness*7*cos(angle*1.3));c.rotate(tilt);c.translate(-X,-Y)}
  for(let p of points){
  let {x,y,u,v,z,R,ring,star,lon,a,b,n}=p
  let f=boot?1-smooth((ms-650-a*120)/1550):0,t=f*(2.6+a)
  let dx=(x*cos(t)-y*sin(t))*(1+f)+a*f,dy=(y*cos(t)+x*sin(t))*(1+f)+b*f*.72
- let brightness=star?.4:ring?.58+.2*sin(98*R)+.16*sin(15*atan2(v*4.7,u)-angle*4+R*31)+.12*n:
- (.66-.78*u-.65*v+.46*z)*(.85+.16*sin(44*v+z*5)+.1*sin(118*v)+.16*sin(7*(lon-angle)+20*v+sin(61*v))+.09*cos(23*(lon-angle)+v*61))
- c.globalAlpha=(.94-.32*f)*(star?.75:1)
- c.fillText(f>.55?'.':star?n>.87?'+':'.':' .:;=+*x%#@'[Math.max(0,Math.min(10,Math.floor(brightness*11)))],X+dx*size/2.1,Y+dy*size/2.1)
+ const radius=hypot(u,v),light=Math.min(1,Math.max(.035,.30-u*1.48-v*.94+z*.28))
+ const bands=sin(v*64+z*8+.35*sin(3*lon+angle))+.52*sin(v*181+z*26)+.36*cos(9*lon+angle*2+v*37)
+ const shadow=v>0&&v<.28&&hypot(u,(v-.19*z)*4.8)>.58?.46:1
+ const brightness=star?.38:ring?(.66+.19*sin(R*179)+.23*cos(R*64)+.15*sin(atan2(v*4.8,u)*5+angle+R*10)+.13*n)*(u>.28&&v<0?.27:1):
+ (.79+.14*bands+.15*n)*light*shadow+.7*exp(-Math.abs(radius-.482)/.009)
+ const xx=X+dx*size/2.1,yy=Y+dy*size/2.1,pull=boot?0:space.attract(xx,yy)*.22
+ c.globalAlpha=(.97-.32*f)*(star?.75:1)
+ c.fillText(f>.55?'.':star?n>.87?'+':'.':' .,:;~+=*o%#8@'[Math.max(0,Math.min(13,Math.round(brightness*13)))],xx+(mx-xx)*pull,yy+(my-yy)*pull)
  }
  if(!boot)c.restore();c.globalAlpha=1
  if(boot){
@@ -174,7 +165,7 @@ function frame(now){
  c.fillText(ms<2160?'[ ACQUIRING ORBIT ]':'[ ORBIT LOCKED ]',W/2,Math.min(H*.84,H*.46+size*.32+25))
  }
 }
-function toggle(v){paused=v;pause.textContent=paused?'[ resume rotation ]':'[ pause rotation ]';last=-100}
+function toggle(v){paused=v;space.setPause(v);pause.textContent=paused?'[ resume motion ]':'[ pause motion ]';last=-100}
 toggle(paused);pause.onclick=()=>toggle(!paused);skip.onclick=finish;$('#replay').onclick=play
 addEventListener('resize',resize);addEventListener('scroll',()=>{r=$('#target').getBoundingClientRect();last=-100})
 reduce.onchange=()=>{toggle(reduce.matches);if(reduce.matches)finish()}
@@ -200,10 +191,10 @@ function rainStart(){
   streams.forEach((y,i)=>{ink.fillStyle=i%3?'#bbb':'#fff';ink.fillText('01#*+%$@:.'.charAt(Math.floor(Math.random()*10)),17*i,y);streams[i]=y>h+100?-Math.random()*150:y+16})
  }
  for(let i=0;i<18;i++)step()
- if(!reduce.matches)timer=setInterval(step,72)
+ if(!paused)timer=setInterval(step,72)
 }
 $('#endRain').onclick=rainEnd
-const past=[],names='help whoami about projects contributions experience research cv resume skills contact github linkedin replay pause resume-motion clear history neofetch activity matrix theme'.split(' ').concat(['theme crt','theme normal'])
+const past=[],names='help whoami about projects contributions experience research cv resume skills contact github linkedin replay pause resume-motion clear history neofetch activity matrix landscape blackhole theme'.split(' ').concat(['theme crt','theme normal'])
 let pos=0,draft=''
 cmd.onkeydown=e=>{
  if(e.key==='Tab'&&!e.shiftKey&&cmd.value.trim()){
@@ -216,20 +207,25 @@ cmd.onkeydown=e=>{
 function run(s){
  s=s.toLowerCase().trim();cmd.value=''
  if(!s)return
+ $('#profileArt').hidden=s!=='neofetch'
  past.push(s);if(past.length>50)past.shift();pos=past.length
  if(s==='theme crt'||s==='theme normal')crt(s==='theme crt')
  if(s==='sudo hire-me'){$('#reach').click();return}
  if(s==='42'){log.textContent='42 — Signal received. Welcome, hitchhiker.';return}
- const actions={activity:()=>{$('#activity').focus();$('#activity').scrollIntoView()},matrix:rainStart,about:()=>$('#about').scrollIntoView(),research:()=>$('#research').scrollIntoView(),experience:()=>$('#experience').scrollIntoView(),cv:()=>$('#cv').click(),resume:()=>$('#cv').click(),contributions:()=>$('#contributions').scrollIntoView(),projects:()=>$('#work').scrollIntoView(),contact:()=>dialog.showModal(),replay:play,pause:()=>toggle(true),'resume-motion':()=>toggle(false),clear:()=>log.textContent=''}
+ if(s==='neofetch'){
+ $('#summaryPR').textContent=$('#split').textContent;log.textContent='';space.refresh();cmd.focus();$('#profileArt').scrollIntoView({block:'center'});return
+ }
+ const actions={landscape:()=>space.open('landscape'),blackhole:()=>space.open('blackhole'),activity:()=>{$('#activity').focus();$('#activity').scrollIntoView()},matrix:rainStart,about:()=>$('#about').scrollIntoView(),research:()=>$('#research').scrollIntoView(),experience:()=>$('#experience').scrollIntoView(),cv:()=>$('#cv').click(),resume:()=>$('#cv').click(),contributions:()=>$('#contributions').scrollIntoView(),projects:()=>$('#work').scrollIntoView(),contact:()=>dialog.showModal(),replay:play,pause:()=>toggle(true),'resume-motion':()=>toggle(false),clear:()=>log.textContent=''}
  if(Object.hasOwn(actions,s)){actions[s]();const dest=$(s==='projects'?'#work':'#'+(s==='about'||s==='experience'||s==='research'||s==='contributions'?s:'cmd'));if(dest!==cmd)dest.focus();return}
- const info={help:names.join('  ')+'\nHidden signal: try 42.',history:past.map((v,i)=>(i+1)+'  '+v).join('\n'),theme:'theme crt  /  theme normal','theme crt':'CRT enabled','theme normal':'CRT disabled',neofetch:['    .---.     Harshit Upadhyay','  _/ ### \\_   Bengaluru, India',' (___===___)  Python + ML evaluation','   \\___/     '+$('#contributions span').textContent.toLowerCase(),'             '+$('#split').textContent].join('\n'),whoami:'Harshit Upadhyay — Python and ML testing',skills:'Python · regression testing · ML evaluation · scientific computing',github:$('#gh').href,linkedin:$('#li').href}
+ const info={help:names.join('  ')+'\nHidden signal: try 42.',history:past.map((v,i)=>(i+1)+'  '+v).join('\n'),theme:'theme crt  /  theme normal','theme crt':'CRT enabled','theme normal':'CRT disabled',whoami:'Harshit Upadhyay — Python and ML testing',skills:'Python · regression testing · ML evaluation · scientific computing',github:$('#gh').href,linkedin:$('#li').href}
  log.textContent='$ '+s+'\n'+(Object.hasOwn(info,s)?info[s]:'Unknown command. Type help.');cmd.focus();log.scrollIntoView({block:'nearest'})
 }
-$('form').onsubmit=e=>{e.preventDefault();run(cmd.value)};$('#help').onclick=()=>run('help')
+$('#fetchBtn').onclick=()=>run('neofetch')
+ $('form').onsubmit=e=>{e.preventDefault();run(cmd.value)};$('#help').onclick=()=>run('help')
 addEventListener('keydown',e=>{
  if(!rain.hidden){if(e.key==='Escape'){e.preventDefault();rainEnd()}return}
  if(boot){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();finish()}return}
- if(dialog.open)return
+ if(dialog.open||$('#scene').open)return
  if(['F1','F2','F3'].includes(e.key)){e.preventDefault();$('nav').querySelectorAll('a,button')[Number(e.key[1])-1].click()}
 })
 </script><script src="activity.js"></script></body></html>

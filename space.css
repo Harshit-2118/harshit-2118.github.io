@@ -1,0 +1,32 @@
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+body{background:#030303;color:#f6f6f6}
+p,.credit,.bio,.ghcols,small,h2,summary,output,.jump,.links{ text-shadow:0 1px 3px black,0 0 5px black}
+#scene{background:rgba(2,2,2,.95);width:min(92vw,900px);max-height:96svh;border-color:#666;padding:16px}
+#scene canvas,#tiny,#singularity{position:static;display:block;width:100%;aspect-ratio:1.45;height:auto;pointer-events:none}
+#scene canvas{height:min(57vw,58svh)}
+#scene[open] canvas,body:has(dialog[open]) #stars{visibility:visible}
+#scene header,#scene footer,.sceneButtons{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#scene header{border-bottom:1px solid #444}
+#scene button,.sceneButtons button,#freeze{float:none;background:transparent;color:white;min-height:42px;font:inherit;border:0;cursor:pointer}
+#scene button:hover,.sceneButtons button:hover,#freeze:hover{text-decoration:underline}
+#scene footer{border-top:1px solid #444}
+.sceneButtons{justify-content:flex-start;color:#ccc;font-size:14px}
+.viewing{overflow:hidden}
+#profileArt{display:grid;grid-template-columns:minmax(170px,30%) auto;gap:28px;align-items:center;padding:18px 0;max-width:960px}
+#profileArt p{margin:0;font-size:16px;line-height:1.9}
+#profileArt strong{display:block;font-size:22px;margin-bottom:8px}
+#profileArt b{display:inline-block;width:10ch;color:#aaa;font-weight:400}
+.ascii{width:max-content;max-width:100%;color:#ddd;line-height:1.05;letter-spacing:1px;margin:19px 0;transition:color .3s}
+.ascii span{display:block;min-height:1em;white-space:pre}
+article:is(:hover,:focus-within) .ascii{color:white}
+body:not(.still) article:is(:hover,:focus-within) .ascii span{animation:wave 1.65s infinite;animation-delay:calc(var(--line)*.09s)}
+@keyframes wave{0%,70%,100%{opacity:.75;transform:none}35%{opacity:1;transform:translateX(4px);text-shadow:0 0 7px #fff}}
+.still form label:after{animation:none}
+@media(max-width:700px){
+ #profileArt{display:block}#tiny{max-width:240px;margin:auto}
+ #profileArt p{font-size:13px}#profileArt b{width:9ch}
+ #scene{font-size:12px;padding:10px}#scene footer,#scene header{gap:4px}
+ .ascii{margin:15px 0;font-size:12px}
+ .sceneButtons{font-size:13px}
+}
