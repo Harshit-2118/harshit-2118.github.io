@@ -2,6 +2,7 @@ import {Grid,effectArt} from './art.js';
 import {room as drawRoom,layout} from './cinematic-room.js';
 import {galaxy,tunnel,bodyArt} from './cinematic-space.js';
 import {city as cityArt} from './cinematic-city.js';
+import {weather} from './bengaluru.js';
 import {foldScene} from './cinematics.js';
 import {loadModule,moduleFor,tourSequence,notebook} from './milestone-b.js';
 
@@ -59,10 +60,10 @@ function start(q){
  '<div class="hu-viewport" role="main"><canvas class="hu-art" aria-hidden="true"></canvas><div class="hu-safe" aria-hidden="true"></div>'+
  '<header class="hu-chrome"><div class="hu-brand"><strong>HU.EXE</strong><span class="hu-brand-detail hu-hint">/ phosphor observatory</span></div>'+
  '<div class="hu-tabs"><button class="hu-control" data-do="home" hidden>Galaxy</button><button class="hu-control" data-do="terminal" hidden aria-label="Terminal">[&gt;_]</button><button class="hu-control hu-bordered" data-do="menu" aria-expanded="false" aria-controls="hu-menu">Menu</button>'+a('/?view=plain','Classic view','aria-label="Classic view"')+'</div></header>'+
- '<div class="hu-room"><div class="hu-signature"><span class="hu-hint">Bengaluru / After dusk</span><h1>Harshit<br>Upadhyay</h1><p>I evaluate language models and fix bugs in scientific Python libraries.</p><div class="hu-identity-links">'+a(links.cv,'CV ↓','download')+a(links.github,'GitHub ↗')+a(links.linkedin,'LinkedIn ↗')+'</div><div class="hu-opening-actions"><button class="hu-start" type="button" data-do="power">Power on <span aria-hidden="true">↗</span></button><a class="hu-project-shortcut" href="/?hu=projects" data-world="projects">See projects <span aria-hidden="true">→</span></a></div></div>'+
+ '<div class="hu-room"><div class="hu-signature"><span class="hu-hint">Bengaluru / IST</span><h1>Harshit <br>Upadhyay</h1><p>I evaluate language models and fix bugs in scientific Python libraries.</p><div class="hu-identity-links">'+a(links.cv,'CV ↓','download')+a(links.github,'GitHub ↗')+a(links.linkedin,'LinkedIn ↗')+'</div><div class="hu-opening-actions"><button class="hu-start" type="button" data-do="power">Power on <span aria-hidden="true">↗</span></button><a class="hu-project-shortcut" href="/?hu=projects" data-world="projects">See projects <span aria-hidden="true">→</span></a></div></div>'+
  '<button class="hu-power" type="button" data-do="power" aria-label="Power on and enter galaxy"><span aria-hidden="true">⏻</span></button>'+
  '<div class="hu-room-hotspots" aria-hidden="true">'+['lamp','rain','clock','sketch'].map(n=>'<button type="button" class="hu-desk-hit" data-do="'+n+'" data-hit="'+n+'" tabindex="-1" title="'+n+'"></button>').join('')+'</div>'+
- '<div class="hu-room-footer"><span class="hu-hint hu-room-wordmark">The room behind the glass</span><details class="hu-room-details"><summary>Desk controls</summary><div class="hu-room-tools" aria-label="Bedroom controls">'+b('lamp','Lamp','aria-pressed="true"')+b('rain','Rain','aria-pressed="false"')+b('clock','Clock: digital','aria-label="Switch IST clock mode" aria-pressed="false"')+b('sketch','Notebook','aria-expanded="false"')+b('motion','Pause motion','aria-pressed="false"')+'</div></details></div></div>'+
+ '<div class="hu-room-footer"><a class="hu-hint hu-room-wordmark" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo</a><details class="hu-room-details"><summary>Desk controls</summary><div class="hu-room-tools" aria-label="Bedroom controls">'+b('lamp','Lamp','aria-pressed="true"')+b('rain','Rain','aria-pressed="false"')+b('clock','Clock: digital','aria-label="Switch IST clock mode" aria-pressed="false"')+b('sketch','Notebook','aria-expanded="false"')+b('motion','Pause motion','aria-pressed="false"')+'</div></details></div></div>'+
  '<aside class="hu-sketch" role="dialog" aria-label="Notebook sketch" hidden><div class="hu-menu-head"><span class="hu-hint">DESK / FIELD NOTES</span>'+b('sketch-close','Close')+'</div><h2>Notes from the window</h2><pre aria-hidden="true">         .      *\n       .----.     .\n  --===( SAT )====--- .\n       &apos;----&apos;    \n   .         ~  .      *</pre><p class="hu-notebook-status"></p>'+b('power','Open the chart')+'</aside>'+
  '<div class="hu-boot" hidden><div><span class="hu-hint">HU.EXE / boot sequence</span><b class="hu-boot-status">Waking CRT</b><div class="hu-boot-track" aria-hidden="true"><span></span></div></div>'+b('skip','Skip')+'</div>'+
  '<div id="hu-main-focus" tabindex="0" class="hu-map" role="region" aria-label="Galaxy map. Arrow keys pan, plus and minus zoom, Home centers." hidden><div class="hu-map-labels">'+worlds.map(n=>'<button class="hu-planet" id="planet-'+n.id+'" data-world="'+n.id+'" type="button" aria-label="'+esc(n.label+' — '+n.body)+'"><span class="hu-tag"><i>[ </i>'+esc(n.label)+'<i> ]</i></span></button>').join('')+'</div></div>'+
@@ -88,7 +89,7 @@ function start(q){
  const fineProfile={cellWidth:(w,h)=>portrait(w,h)?3.6:6,maxDpr:(w,h)=>portrait(w,h)?1.25:1.6,lineFactor:1.46};
  const balancedProfile={cellWidth:(w,h)=>portrait(w,h)?3.95:6.65,maxDpr:(w,h)=>portrait(w,h)?1.14:1.4,lineFactor:1.46};
  const art=new Grid(sel('.hu-art'),false,fineProfile),fxCanvas=sel('.hu-effect');
- const media=matchMedia('(prefers-reduced-motion: reduce)'),durations={boot:3500,return:500,approach:800,exit:1000,reconnect:950,room:360};
+ const media=matchMedia('(prefers-reduced-motion: reduce)'),durations={boot:3500,return:500,approach:800,unfold:740,exit:1000,reconnect:950,room:360};
  let fx,fold=null,paused=read('hu-motion')==='off',gravity=read('hu-gravity')!=='off',crt=read('hu-crt')==='on';
  let restoredVisits=[];
  try{const v=JSON.parse(read('hu-visits')||'[]');if(Array.isArray(v))restoredVisits=v.filter(n=>!!getWorld(n));}catch{}
@@ -99,8 +100,8 @@ function start(q){
  let dirty=true,frame=0,prev=0,vTime=0,bootStart=0,viewAbort=null,showScene='',target='',menuFocus=null,termFocus=null;
  let motionPressure=0,qualityMode='fine',timeInScene=0;
  let grab=null,inGesture=false,dragSuppress=0,lastWheel=0,lastStop=null;
- let coast={x:0,y:0},approach=null,sketchFocus=null,ship=null,aim=null,hoverPlanet=null,orbitClock=0;
- const roomPrefs={lamp:read('hu-lamp')!=='off',rain:read('hu-rain')==='on',analog:read('hu-clock')==='analog'};
+ let lastAim=-10000;let coast={x:0,y:0},approach=null,sketchFocus=null,ship=null,aim=null,hoverPlanet=null,orbitClock=0;
+ const roomPrefs={lamp:read('hu-lamp')!=='off',rain:false,analog:read('hu-clock')==='analog'};
  const telemetry={frames:0,lastDrawMs:0,averageDrawMs:0,maxDrawMs:0,hiddenSkips:0,quality:'fine'};
  Object.defineProperty(app,'huTelemetry',{get:()=>({...telemetry})});
  const artCanvas=sel('.hu-art');
@@ -245,7 +246,8 @@ function start(q){
    const cadence=art.w<700 && !fastMap?31:15;
    if(!dirty && !reduce() && dt<cadence){schedule();return;}
    if(phase==='galaxy'&&!reduce()&&!hoverPlanet&&!inGesture&&!touches.size&&!document.activeElement?.closest('.hu-map')&&time()-lastWheel>350)orbitClock+=Math.min(dt,34)/1000;
-   if(phase==='galaxy'&&!reduce()&&aim){
+   if(aim&&ms-lastAim>600){trail.pop();if(!trail.length)aim=ship=null;}
+   if(phase==='galaxy'&&!reduce()&&aim&&ms-lastAim<=600){
      if(!ship)ship=[...aim];
      const ease=1-Math.exp(-Math.min(dt,50)/106);
      const x=ship[0]+(aim[0]-ship[0])*ease,y=ship[1]+(aim[1]-ship[1])*ease;
@@ -279,7 +281,7 @@ function start(q){
    const old=active;active=null;clearTimeout(old.timer);old.anim.forEach(a=>a.cancel());
    viewport.style.removeProperty('will-change');viewport.style.removeProperty('transform-origin');
    if(fold){fold.dispose();fold=null;}
-   tv.hidden=true;fxCanvas.hidden=true;delete app.dataset.transition;
+   tv.hidden=true;fxCanvas.hidden=true;fxCanvas.style.opacity='';delete app.dataset.transition;
    if(done)old.end();
  }
  function animate(name,done){
@@ -303,6 +305,10 @@ function start(q){
        wa(viewport,[{transform:'scale(1)',opacity:1},{transform:'rotate(-90deg) scale(.45)',opacity:.8,offset:.66},{transform:'rotate(-200deg) scale(.001)',opacity:0}]);
        tick=ms=>effectArt(fx,clamp((ms-began)/dur,0,1),'collapse');
      }
+   }else if(name==='unfold'){
+     fxCanvas.hidden=false;fx=new Grid(fxCanvas,true);
+     wa(viewport,[{transform:'rotate(-100deg) scale(.001)',opacity:0},{transform:'rotate(-22deg) scale(.37)',opacity:.65,offset:.46},{transform:'rotate(-2deg) scale(.95)',opacity:1,offset:.8},{transform:'none',opacity:1}]);
+     tick=ms=>{const u=clamp((ms-began)/dur,0,1);effectArt(fx,1-u,'collapse');fxCanvas.style.opacity=String(Math.min(1,(1-u)*4))};
    }else if(name==='reconnect'){
      fxCanvas.hidden=false;fx=new Grid(fxCanvas,true);viewport.style.visibility='hidden';
      tick=ms=>effectArt(fx,clamp((ms-began)/dur,0,1),'reconnect');
@@ -437,7 +443,10 @@ function start(q){
      if(opts.replace||opts.room||route(n)===location.pathname+location.search)replace(n,route(n));
      else try{history.pushState({huA:n},'',route(n))}catch{}
    }
-   if(returning)animate('return',()=>show(n,opts));
+   if(returning)animate('exit',()=>{
+     show(n,opts);
+     if(!reduce()){draw(vTime);animate('unfold',()=>refresh());}
+   });
    else if(entering&&!opts.instant){approach=n.world;animate('approach',()=>{approach=null;show(n,opts)});}
    else if(opts.room)animate('room',()=>show(n,opts));
    else show(n,opts);
@@ -452,7 +461,7 @@ function start(q){
  }
  function power(replay=false){
    if(active||phase==='boot'||phase==='exit')return;
-   if(reduce()||!replay&&read('hu-booted')==='1'){endBoot();return}
+   if(reduce()){endBoot();return}
    const id=++serial;phase='boot';bootStart=time();app.dataset.phase='boot';app.dataset.theme='mono';
    room.hidden=map.hidden=city.hidden=reader.hidden=worldView.hidden=sel('.hu-map-heading').hidden=sel('.hu-hud').hidden=true;closeAll();
    sel('.hu-boot').hidden=false;chrome();focus(sel('.hu-boot [data-do=skip]'));draw(vTime);refresh();
@@ -571,13 +580,14 @@ function start(q){
    const labels={'lamp':roomPrefs.lamp,'rain':roomPrefs.rain,'clock':roomPrefs.analog};
    for(const [key,value] of Object.entries(labels))acts(key).forEach(n=>{
      n.setAttribute('aria-pressed',String(value));
+     if(key==='rain'&&!n.dataset.hit)n.textContent=rainOverride===null?(value?'Preview dry':'Preview rain'):'Use local weather';
      if(key==='clock'&&!n.dataset.hit)n.textContent=value?'Clock: analog':'Clock: digital';
    });
  }
  function deskAction(key){
    if(phase!=='room')return;
    if(key==='lamp'){roomPrefs.lamp=!roomPrefs.lamp;write('hu-lamp',roomPrefs.lamp?'on':'off');say(roomPrefs.lamp?'Desk lamp on':'Desk lamp off');}
-   if(key==='rain'){roomPrefs.rain=!roomPrefs.rain;write('hu-rain',roomPrefs.rain?'on':'off');say(roomPrefs.rain?'Rain on the window':'Clear window');}
+   if(key==='rain'){rainOverride=rainOverride===null?!roomPrefs.rain:null;applySky();say(roomPrefs.rain?'Rain on the window':'Clear window');}
    if(key==='clock'){roomPrefs.analog=!roomPrefs.analog;write('hu-clock',roomPrefs.analog?'analog':'digital');say((roomPrefs.analog?'Analog':'Digital')+' clock, '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' IST');}
    controlsRoom();refresh();
  }
@@ -727,7 +737,7 @@ function start(q){
  const xy=e=>[e.clientX,e.clientY];
  app.addEventListener('pointermove',e=>{
    pointer=[e.clientX/art.w,e.clientY/art.h];
-   if(phase==='galaxy'&&!reduce()&&e.pointerType==='mouse'&&gravity)aim=xy(e);
+   if(phase==='galaxy'&&!reduce()&&e.pointerType==='mouse'&&gravity){aim=xy(e);lastAim=time();}
    if(phase==='room'||phase==='galaxy')refresh();
  },{passive:true});
  map.addEventListener('pointerdown',e=>{
@@ -826,5 +836,14 @@ function start(q){
    initial={...initial,cam:saved.cam,target:getWorld(saved.target)?.id};
  }
  if(!initial.cam)initial.cam=cameraState();
+ let sky=null,rainOverride=null;
+ function applySky(){
+   if(!sky)return;
+   Object.assign(roomPrefs,sky,{rain:rainOverride??sky.rain});
+   sel('.hu-signature .hu-hint').textContent='Bengaluru / '+sky.clock+' IST';
+   sel('.hu-room-wordmark').textContent=(rainOverride!==null?'Preview · ':sky.live?'':'Time only · ')+(roomPrefs.rain?'Rain':sky.twilight?'Twilight':sky.day?'Day':'Night')+' / Open-Meteo';
+   controlsRoom();if(phase==='room')refresh();
+ }
  replace(initial);show(initial,{initial:true});
+ weather(data=>{sky=data;applySky()});
 }

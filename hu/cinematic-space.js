@@ -57,7 +57,7 @@ function catalog(g){
  const state={w:g.w,h:g.h,stars,dust,fragments,galaxies};universe.set(g,state);return state;
 }
 const parallax=[.037,.11,.26,.49,.82];
-function sky(g,t,cam,points,{gravity=true,boot=1,still=false}={}){
+function sky(g,t,cam,points,{gravity=true,boot=1,still=false,trace=null}={}){
  const c=catalog(g),cx=g.w*.51,cy=g.h*.51,hole=points.research,cz=cam.z||1;
  for(const s of c.dust){
    const z=1+(cz-1)*.08;
@@ -87,8 +87,12 @@ function sky(g,t,cam,points,{gravity=true,boot=1,still=false}={}){
        if(s.binary&&d<r*1.46)pixel(g,x-dy*k*.41,y+dx*k*.41,'.',12);
      }
    }
+   if(!still&&trace?.length){
+     const [mx,my]=trace[0],dx=mx-x,dy=my-y,k=Math.max(0,1-H(dx,dy)/145);
+     if(k>0){x+=dx*k*.64;y+=dy*k*.64;pixel(g,x,y,k>.62?'+':s.g,Math.min(31,s.l+6+Math.floor(22*k)));continue;}
+   }
    const tw=still?0:S(t*(.52+s.layer*.32)+s.phase);
-   pixel(g,x,y,s.g,clamp(s.l+(tw>0.80?3:0),2,25));
+   pixel(g,x,y,s.g,clamp(s.l+3+(tw>0.80?3:0),2,25));
    if(s.binary)pixel(g,x+g.step*1.25,y-g.line*.43,'+',7+s.layer*2);
  }
  if(boot>.82)for(const s of c.fragments){
@@ -96,7 +100,7 @@ function sky(g,t,cam,points,{gravity=true,boot=1,still=false}={}){
    pixel(g,x,y,'.*:+*'[s.s*5|0],6+(s.s*6|0));
  }
  if(!still&&boot>.96&&t>=0){
-   const cycle=Math.floor(t/24),at=t%24-5.5-hash(cycle,3,60)*7;
+   const cycle=Math.floor(t/10),at=t%10-1.5-hash(cycle,3,60)*3;
    if(at>0&&at<2.2)for(let m=0;m<4;m++){
      const seed=hash(m,cycle,72),dt=at-m*.24;
      if(dt<0||dt>1.44)continue;
@@ -117,12 +121,12 @@ const deepFrames=new WeakMap();
 function background(g,t,cam,points,opts){
  const boot=opts.boot??1;
  if(boot<.999){g.clear();sky(g,t,cam,points,opts);return;}
- const still=opts.still,comet=t%24-5.5-hash(Math.floor(t/24),3,60)*7;
+ const still=opts.still,comet=t%10-1.5-hash(Math.floor(t/10),3,60)*3;
  const rate=still?1:comet>0&&comet<2.2?40:g.w<650?8:10;
  const tick=Math.floor(t*rate),lens=opts.gravity!==false?points.research:null;
  const quant=(v,step)=>Math.round(v/step),slot=g.step*.25;
  const key=[g.nx,g.ny,g.w,g.h,quant(cam.x,slot),quant(cam.y,slot),cam.z,
-    lens?quant(lens.x,slot):'',lens?quant(lens.y,g.line*.24):'',lens?lens.r:'',Boolean(still),rate,tick].join(':');
+    lens?quant(lens.x,slot):'',lens?quant(lens.y,g.line*.24):'',lens?lens.r:'',Boolean(still),opts.trace?.[0]?.join(),rate,tick].join(':');
  let prev=deepFrames.get(g);
  if(!prev||prev.key!==key){
    g.clear();sky(g,still?t:tick/rate,cam,points,opts);
@@ -673,7 +677,7 @@ function moons(g,node,p,t,front){
  }
 }
 export function galaxy(g,t,cam,nodes,points,opts={}){
- const boot=opts.boot??1;background(g,t,cam,points,opts);shipTrail(g,opts.trail||opts.trace);
+ const boot=opts.boot??1;background(g,t,cam,points,opts);
  const detail=clamp(.81+(cam.z-1)*.32,.54,1.25);
  for(const n of nodes){
    const p=points[n.id];if(!p)continue;
@@ -692,7 +696,7 @@ export function galaxy(g,t,cam,nodes,points,opts={}){
      pixel(g,x,y,'+',17);pixel(g,x-sx*g.step,y,'-',15);pixel(g,x,y-sy*g.line,'|',15);
    }
  }
- g.paint('mono','#030303');
+ shipTrail(g,opts.trail||opts.trace);g.paint('mono','#030303');
 }
 export function tunnel(g,t,cam,nodes,points,f,{heroX=.51,heroY=.51,aperture=0}={}){
  g.clear();f=clamp(f,0,1);

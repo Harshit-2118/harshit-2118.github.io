@@ -39,11 +39,13 @@ export function layout(g){
    clock:rect(p.clock,p.mobile?48:57,48,g),notebook:bounds(p.note,g),desk:bounds(p.desk,g)
  };
 }
-export function room(g,t=0,{mono=false,boot=0,still=false,pointer=[.5,.5],lamp=true,rain=false,analog=false,now=Date.now()}={}){
+export function room(g,t=0,{mono=false,boot=0,still=false,pointer=[.5,.5],lamp=true,rain=false,day=false,wind=7,twilight=false,cloud=false,analog=false,now=Date.now()}={}){
  const key=[g.w,g.h,g.step,g.line].join(':');
  let state=frames.get(g);
- if(!state||state.key!==key){state={key,source:roomGeometry(g)};frames.set(g,state);}
- const rgba=state.source.frame(t,{mono,boot,still,pointer,lamp,rain,analog,now});
+ if(!state||state.key!==key){state={key,source:roomGeometry(g)};frames.set(g,state);
+   const field=state.source.field;field.className='hu-light';field.setAttribute('aria-hidden','true');
+   g.canvas.parentElement.querySelector('.hu-light')?.remove();g.canvas.after(field);}
+ const rgba=state.source.frame(t,{mono,boot,still,pointer,lamp,rain,day,wind,twilight,cloud,analog,now});
  try {
    paintLightField(g,{...rgba,mode:mono?'mono':'color',black:mono?.054:.069,exposure:mono?1.38:1.35,detail:.78});
    g.paint(mono?'mono':'phosphor',mono?'#080808':lamp?'desk-lit':'desk-dim');

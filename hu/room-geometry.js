@@ -8,7 +8,7 @@ function quad(q,u,v){
 function inset(q,x,y,w,h){return [quad(q,x,y),quad(q,x+w,y),quad(q,x+w,y+h),quad(q,x,y+h)];}
 export function projection(w,h){
  const mobile=w<705&&h>w*.88, m=mobile;
- const win=m?[[.39,.245],[.957,.199],[.98,.512],[.38,.552]]:[[.603,.164],[.914,.105],[.94,.535],[.605,.57]];
+ const win=m?[[.405,.248],[.963,.19],[.984,.604],[.406,.629]]:[[.523,.115],[.946,.073],[.966,.598],[.525,.603]];
  const desk=m?[[.10,.608],[.93,.525],[1.19,.872],[-.21,.985]]:[[.19,.602],[.878,.485],[1.11,.843],[.14,.986]];
  const front=m?[[.206,.449],[.694,.420],[.725,.683],[.179,.727]]:[[.42,.400],[.702,.345],[.725,.669],[.394,.746]];
  const top=m?[[.313,.355],[.851,.343],[.694,.420],[.206,.449]]:[[.532,.294],[.802,.265],[.702,.345],[.42,.400]];
@@ -43,7 +43,7 @@ function rounded(q,rx=.08,ry=.12){
  for(const [x,y,t] of [[1-rx,ry,-Math.PI/2],[1-rx,1-ry,0],[rx,1-ry,Math.PI/2],[rx,ry,Math.PI]])for(let i=0;i<=4;i++){const a=t+Math.PI*.5*i/4;p.push(b(x+Math.cos(a)*rx,y+Math.sin(a)*ry));}return p;
 }
 function dish(q,x,y,w,h,ink){fill(rounded(subQuad(q,x,y,w,h),.15,.21),ink);}
-function staticScene(lamp){
+function staticScene(lamp,{day,rain,twilight,cloud}){
  const win=L.win;
 
  const desk=L.desk;
@@ -63,11 +63,17 @@ function staticScene(lamp){
  fill(subQuad(win,-.019,-.013,1.041,1.036),'#786584');
  fill(win,'#171727');
  const interior=subQuad(win,.018,.025,.956,.935);
- fill(interior,linear(bilinear(win,.5,0),bilinear(win,.5,1),[[0,'#26233e'],[.57,'#57538c'],[.77,'#8277ab'],[1,'#202030']]));
+ fill(interior,linear(bilinear(win,.5,0),bilinear(win,.5,1),rain?[[0,day?'#385599':'#181749'],[.55,day?'#83bfcc':'#4f5fa7'],[1,'#6a4887']]:
+ twilight?[[0,'#482894'],[.33,'#ed5899'],[.59,'#ffb342'],[1,'#562469']]:
+ day?[[0,cloud?'#4c789b':'#1262ef'],[.35,'#42dafa'],[.61,'#ffe4a8'],[1,'#665387']]:
+ [[0,'#111055'],[.32,'#4532b8'],[.59,'#ed5ca2'],[1,'#381368']]));
  f.save();path(interior,true);f.clip();
- const moon=bilinear(win,.78,.27);
+ const moon=bilinear(win,.705,.227);
  glow(moon[0],moon[1],.098,.16,[[0,'#d3c5e8a8'],[.26,'#a99ce065'],[.73,'#928be424'],[1,'#928be400']]);
- oval(...moon,mob?.031:.018,mob?.025:.024,'#d4cadf');
+ const radius=Math.min(g.w*.053,g.h*.044);
+   oval(...moon,radius/g.w,radius/g.h,day?'#fff3a0':'#fcfaff');
+   if(!day)oval(moon[0]+radius/g.w*.44,moon[1]-radius/g.h*.31,radius/g.w*.88,radius/g.h*.88,twilight?'#b94898':'#36259b');
+   if(!day)
  for(let i=0;i<37;i++){
   const x=.07+hash(i,3,7)*.869,y=.06+hash(i,4,10)*.58,pt=bilinear(win,x,y);
   if(Math.hypot(x-.78,y-.27)>.14){f.fillStyle=i%7?'#a494be':'#e2d5eb';f.fillRect(pt[0]*nx,pt[1]*ny,i%7?.55:1.2,i%7?.60:1.1);}
@@ -328,16 +334,16 @@ function staticScene(lamp){
   return mix(hash(i,16,84), hash(i+1,16,84),e)-.38 + Math.sin((t-delay)*.71)*.19;
  }
  const windowClip=subQuad(L.win,.028,.048,.933,.881);
- const fabricEnd=mob?.875:.855;
+ const fabricEnd=mob?.72:.807;
  function ambient(t,opts) {
   const {still,lamp,rain,analog,boot,pointer}=opts, {win,screen,clock,note,mug,led}=L;
-  const air=wind(t);
+  const breeze=.55+Math.min(1.45,opts.wind/15),air=wind(t)*breeze;
   // Distant cloud formations occupy narrow glass regions above the CRT silhouette.
   f.save();path(windowClip,true);f.clip();
-  const yLine=mob?.338:.265;
+  const yLine=mob?.337:.258;
   f.beginPath();f.rect(0,0,nx,ny*yLine);f.clip();
   for(let i=0;i<4;i++){
-   const u=((.14+i*.205+t*.009)%1.19)-.115, v=.32+i*.077;
+   const u=((.14+i*.205+t*.019*breeze)%1.19)-.115, v=.32+i*.077;
    const p=bilinear(win,u,v);
    glow(...p,mob?.16:.087,.016,[[0,i%2?'#b2a3b253':'#a8a5bc39'],[1,'#a2aed100']]);
   }
@@ -349,13 +355,13 @@ function staticScene(lamp){
    const mask=[L.front[0],L.top[0],L.top[1],L.side[2],L.front[2],L.front[3]];
    mask.forEach(([x,y],i)=>i?f.lineTo(x*nx,y*ny):f.moveTo(x*nx,y*ny));f.closePath();
    f.clip('evenodd');
-   const n=mob?45:72;
+   const n=mob?88:155;
    for(let i=0;i<n;i++){
     const phase=(hash(i,3,26)+(still?0:t*(.31+hash(i,9,28)*.31)))%1;
     const u=.04+hash(i,6,32)*.9+air*.025*phase, z=(phase+.27*hash(i,2,32))%1;
     if(!(i%4) || z<.64){
      const p=bilinear(win,u,z), q=bilinear(win,u+.011+air*.01,z+.031+hash(i,9,55)*.063);
-     stroke([p,q],i%7?'#a4b6cb69':'#dbd8ee9a',.68);
+     stroke([p,q],i%7?'#acdfffaf':'#ffffffdd',.91);
     }
     // Slow surface beads and trailing paths are separate from the falling streaks.
     if(i%8===0){
@@ -380,18 +386,18 @@ function staticScene(lamp){
   }
   f.save();f.beginPath();f.rect(fabricEnd*nx,0,(1-fabricEnd)*nx,ny);f.clip();
   for(let i=0;i<19;i++){
-   const x=i*.0080, fold=Math.sin(i*.95);
+   const x=i*.0115, fold=Math.sin(i*.95);
    const points=[[],[]];
    for(let j=0;j<=7;j++){
     const v=j/7;
     const gust=wind(t-v*.78,i*.23);
-    const delta=v*v*(gust*.093+fold*.013+Math.sin(t*.83-i*.12+v*2.8)*.019);
-    points[0].push(bilinear(win,.886+x+delta+v*.062,-.061+v*.974));
-    points[1].push(bilinear(win,.897+x+delta+v*.066,-.061+v*.974));
+    const delta=-v*(.06+.065*breeze)+v*breeze*(gust*.13+.085*Math.sin(t*1.62-v*4+i*.04)+.035*Math.sin(t*2.6-v*5))+fold*.008;
+    points[0].push(bilinear(win,.832+x+delta+v*.062,-.061+v*.974));
+    points[1].push(bilinear(win,.846+x+delta+v*.066,-.061+v*.974));
    }
    const q=[...points[0],...points[1].reverse()];
    const rim=(i%6===1||i%6===2), valley=i%6===4;
-   fill(q,linear(q[0],points[0][7],[[0,rim?'#615170':valley?'#302638':'#42344b'],[.51,rim?'#8c779d':valley?'#31253e':'#504062'],[1,rim?'#6e526d':valley?'#332a40':'#5a465c']]));
+   fill(q,linear(q[0],points[0][7],[[0,rim?'#fa8972':valley?'#311453':'#a2336a'],[.51,rim?'#ffca88':valley?'#581751':'#d44a79'],[1,rim?'#f26b67':valley?'#3e1758':'#ad316c']]));
    if(rim&&i%2===1)stroke(points[0],lamp?'#ba93a785':'#8d779d65',.62);
    if(i%4===0)stroke([points[0][7],q[8]],'#95788f',.48);
   }
@@ -460,11 +466,12 @@ function staticScene(lamp){
   return clockValue;
  }
  return {
-  frame(t,opts) {
-   if(!backdrop || opts.lamp!==lastLamp){
-    staticScene(opts.lamp);
+  field,frame(t,opts) {
+   const light=[opts.lamp,opts.day,opts.rain,opts.twilight,opts.cloud].join();
+   if(!backdrop || light!==lastLamp){
+    staticScene(opts.lamp,opts);
     backdrop=f.getImageData(0,0,nx,ny);
-    lastLamp=opts.lamp;
+    lastLamp=light;
    }else f.putImageData(backdrop,0,0);
    ambient(opts.still?0:t,opts);
    return {width:nx,height:ny,pixels:f.getImageData(0,0,nx,ny).data};

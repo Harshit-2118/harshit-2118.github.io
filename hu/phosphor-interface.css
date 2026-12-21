@@ -395,3 +395,32 @@
   content:"";position:absolute;z-index:-1;inset:0 0 -20px;pointer-events:none;
   background:linear-gradient(to bottom,#050505 0 72%,#05050500 100%);
 }
+
+/* The light field and the glyph grid share the same projection. */
+#hu-app canvas.hu-light{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;opacity:.56;filter:saturate(1.65) contrast(1.13);image-rendering:pixelated}
+#hu-app[data-phase=room] canvas.hu-light{display:block}
+#hu-app[data-phase=room] canvas.hu-art{filter:saturate(1.7) brightness(1.2)}
+#hu-app .hu-room .hu-room-wordmark{display:block;pointer-events:auto;letter-spacing:.08em;color:#ffceab}
+#hu-app .hu-room .hu-start{background:#ffc37c;color:#170e18;padding:0 17px;border-radius:3px;text-shadow:none}
+#hu-app .hu-room .hu-start:hover{background:#ffe6c4}
+#hu-app .hu-signature .hu-hint{color:#88e9ff}
+@media(max-width:705px) and (orientation:portrait){
+ #hu-app .hu-room .hu-signature{top:58px;max-width:93%;left:5vw}
+ #hu-app .hu-room .hu-signature h1{font-size:clamp(28px,8vw,48px);margin:6px 0}
+ #hu-app .hu-room .hu-signature h1 br{display:none}
+ #hu-app .hu-room .hu-signature h1 br:after{content:' '}
+ #hu-app .hu-room .hu-signature p{font-size:12px;line-height:1.28;max-width:32ch}
+ #hu-app .hu-room .hu-signature .hu-identity-links{margin:0}
+ #hu-app .hu-room .hu-opening-actions{position:fixed;bottom:8vh;left:5vw;background:#080611dc;padding-right:10px}
+ #hu-app .hu-room .hu-room-wordmark{font-size:9px}
+}
+#hu-app[data-phase=room] .hu-tabs{background:#0a0716d9;padding:0 9px;border-radius:4px}
+@media(max-width:705px) and (orientation:portrait){
+ #hu-app .hu-room .hu-signature h1{white-space:nowrap;max-width:none}
+ #hu-app .hu-room .hu-room-footer{bottom:max(5px,env(safe-area-inset-bottom));flex-direction:row;justify-content:space-between;align-items:center;background:#0b0812e8;padding:0 6px}
+ #hu-app .hu-room .hu-opening-actions{bottom:calc(56px + env(safe-area-inset-bottom));flex-wrap:nowrap;gap:9px}
+ #hu-app .hu-room .hu-room-wordmark{font-size:9px;max-width:47vw}
+ #hu-app .hu-room .hu-room-details{width:auto}
+ #hu-app .hu-room .hu-room-details[open]{position:absolute;right:0;bottom:0;background:#100c1c}
+}
+#hu-app .hu-room .hu-room-details{margin:0;padding:0;border:0} #hu-app .hu-room .hu-room-footer{min-height:44px;height:44px} #hu-app .hu-room .hu-room-wordmark{display:flex;align-items:center;min-height:44px}
