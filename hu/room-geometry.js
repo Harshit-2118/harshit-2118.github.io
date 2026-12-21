@@ -8,7 +8,7 @@ function quad(q,u,v){
 function inset(q,x,y,w,h){return [quad(q,x,y),quad(q,x+w,y),quad(q,x+w,y+h),quad(q,x,y+h)];}
 export function projection(w,h){
  const mobile=w<705&&h>w*.88, m=mobile;
- const win=m?[[.405,.248],[.963,.19],[.984,.604],[.406,.629]]:[[.523,.115],[.946,.073],[.966,.598],[.525,.603]];
+ const win=m?[[.34,.213],[.97,.213],[.97,.583],[.34,.583]]:[[.552,.064],[.96,.064],[.96,.534],[.552,.534]];
  const desk=m?[[.10,.608],[.93,.525],[1.19,.872],[-.21,.985]]:[[.19,.602],[.878,.485],[1.11,.843],[.14,.986]];
  const front=m?[[.206,.449],[.694,.420],[.725,.683],[.179,.727]]:[[.42,.400],[.702,.345],[.725,.669],[.394,.746]];
  const top=m?[[.313,.355],[.851,.343],[.694,.420],[.206,.449]]:[[.532,.294],[.802,.265],[.702,.345],[.42,.400]];
@@ -58,58 +58,8 @@ function staticScene(lamp,{day,rain,twilight,cloud}){
  // A faint lamp splash remains behind the composition, with a crisp lower edge
  // near the actual lamp. Leave the copy wall and ceiling black.
  if(lamp)glow(lampX+.073,lampY-.095,mob?.104:.101,.108,[[0,'#8c4e3158'],[.49,'#59332239'],[1,'#59332200']]);
- // Window: inset frame, indigo horizon and nested silhouetted skyline.
- fill(subQuad(win,-.042,-.026,1.091,1.061),'#232032');
- fill(subQuad(win,-.019,-.013,1.041,1.036),'#786584');
- fill(win,'#171727');
- const interior=subQuad(win,.018,.025,.956,.935);
- fill(interior,linear(bilinear(win,.5,0),bilinear(win,.5,1),rain?[[0,day?'#385599':'#181749'],[.55,day?'#83bfcc':'#4f5fa7'],[1,'#6a4887']]:
- twilight?[[0,'#482894'],[.33,'#ed5899'],[.59,'#ffb342'],[1,'#562469']]:
- day?[[0,cloud?'#4c789b':'#1262ef'],[.35,'#42dafa'],[.61,'#ffe4a8'],[1,'#665387']]:
- [[0,'#111055'],[.32,'#4532b8'],[.59,'#ed5ca2'],[1,'#381368']]));
- f.save();path(interior,true);f.clip();
- const moon=bilinear(win,.705,.227);
- glow(moon[0],moon[1],.098,.16,[[0,'#d3c5e8a8'],[.26,'#a99ce065'],[.73,'#928be424'],[1,'#928be400']]);
- const radius=Math.min(g.w*.053,g.h*.044);
-   oval(...moon,radius/g.w,radius/g.h,day?'#fff3a0':'#fcfaff');
-   if(!day)oval(moon[0]+radius/g.w*.44,moon[1]-radius/g.h*.31,radius/g.w*.88,radius/g.h*.88,twilight?'#b94898':'#36259b');
-   if(!day)
- for(let i=0;i<37;i++){
-  const x=.07+hash(i,3,7)*.869,y=.06+hash(i,4,10)*.58,pt=bilinear(win,x,y);
-  if(Math.hypot(x-.78,y-.27)>.14){f.fillStyle=i%7?'#a494be':'#e2d5eb';f.fillRect(pt[0]*nx,pt[1]*ny,i%7?.55:1.2,i%7?.60:1.1);}
- }
- // Behind the glass, a low horizon glow and three scales of buildings.
- for(let i=0;i<23;i++){
-  const x=i/23, h=.038+hash(i,41,11)*.089,v=.69-h;
-  fill(subQuad(win,x,v,.052,.26+h),'#3d3657');
-  if(i%3===0){const a=bilinear(win,x+.014,v-.046),b=bilinear(win,x+.014,v+.053);stroke([a,b],'#514d77',.64);}
- }
- for(let i=0;i<36;i++){
-  const x=i/36,hi=.053+hash(i,16,11)*.227,v=.905-hi,d=hash(i,16,13),a=.017+d*.016;
-  const q=subQuad(win,x,v,a,.15+hi);
-  fill(q,i%4?'#19182a':'#292543');
-  stroke([q[0],q[1]],i%3?'#47405d':'#5f506d',.45);
-  if(i%7===3){
-   const roof=[bilinear(win,x+a*.18,v),bilinear(win,x+a*.46,v-.031),bilinear(win,x+a*.61,v)];
-   stroke(roof,'#514b68',.58);
-  }
-  for(let j=0;j<5;j++)if(hash(i,j,87)>.54){
-   const yy=v+.022+j*.032;
-   if(yy>.934)continue;
-   stroke([bilinear(win,x+a*.27,yy),bilinear(win,x+a*.68,yy)],j%3===0?'#bc9c7e':'#63566c',j%3===0?.86:.65);
-  }
- }
- fill(subQuad(win,.00,.936,1,.064),'#37304a'); f.restore();
- stroke([bilinear(win,.54,.02),bilinear(win,.53,.97)],'#282437',2.2);
- stroke([bilinear(win,.55,.02),bilinear(win,.55,.97)],'#9481a4',.76);
- stroke([bilinear(win,.03,.044),bilinear(win,.51,.044)],'#b39fc685',.52);
- stroke([bilinear(win,.032,.05),bilinear(win,.029,.918)],'#a38fb05f',.56);
- stroke([bilinear(win,.002,.969),bilinear(win,1.01,.969)],'#aa96b8',1.17);
- // Shallow ground at sill, where the last window light catches the edge.
- fill(subQuad(win,-.06,1.003,1.107,.036),'#282131');
- stroke([bilinear(win,-.049,1.004),bilinear(win,1.047,1.004)],'#63506b',.83);
- const rail=[bilinear(win,-.06,-.09),bilinear(win,1.13,-.09)];
- stroke(rail,'#2e2537',1.58);stroke(rail,'#54475b',.53);
+ // The animated window is composited over the room.
+ glow(.77,.28,.37,.44,[[0,day?'#7edaff':'#634ccc'],[1,'#25175200']]);
  // Two quiet bedding planes suggest a room, not a showroom; desk face comes in front.
  const bed=mob?[[0,.59],[.20,.61],[.30,.84],[-.12,.91]]:[[0,.69],[.23,.65],[.37,.826],[0,.915]];
  fill(bed,linear(bed[0],bed[2],[[0,'#211828'],[1,'#312538']]));
@@ -333,75 +283,9 @@ function staticScene(lamp,{day,rain,twilight,cloud}){
   const x=(t-delay)/4.6, i=Math.floor(x), u=x-i, e=u*u*(3-2*u);
   return mix(hash(i,16,84), hash(i+1,16,84),e)-.38 + Math.sin((t-delay)*.71)*.19;
  }
- const windowClip=subQuad(L.win,.028,.048,.933,.881);
- const fabricEnd=mob?.72:.807;
  function ambient(t,opts) {
   const {still,lamp,rain,analog,boot,pointer}=opts, {win,screen,clock,note,mug,led}=L;
   const breeze=.55+Math.min(1.45,opts.wind/15),air=wind(t)*breeze;
-  // Distant cloud formations occupy narrow glass regions above the CRT silhouette.
-  f.save();path(windowClip,true);f.clip();
-  const yLine=mob?.337:.258;
-  f.beginPath();f.rect(0,0,nx,ny*yLine);f.clip();
-  for(let i=0;i<4;i++){
-   const u=((.14+i*.205+t*.019*breeze)%1.19)-.115, v=.32+i*.077;
-   const p=bilinear(win,u,v);
-   glow(...p,mob?.16:.087,.016,[[0,i%2?'#b2a3b253':'#a8a5bc39'],[1,'#a2aed100']]);
-  }
-  f.restore();
-  if(rain) {
-   f.save();path(windowClip,true);f.clip();
-   // Clip the rain behind the CRT silhouette, rather than drawing it across the glass face.
-   f.beginPath();f.rect(0,0,nx,ny);
-   const mask=[L.front[0],L.top[0],L.top[1],L.side[2],L.front[2],L.front[3]];
-   mask.forEach(([x,y],i)=>i?f.lineTo(x*nx,y*ny):f.moveTo(x*nx,y*ny));f.closePath();
-   f.clip('evenodd');
-   const n=mob?88:155;
-   for(let i=0;i<n;i++){
-    const phase=(hash(i,3,26)+(still?0:t*(.31+hash(i,9,28)*.31)))%1;
-    const u=.04+hash(i,6,32)*.9+air*.025*phase, z=(phase+.27*hash(i,2,32))%1;
-    if(!(i%4) || z<.64){
-     const p=bilinear(win,u,z), q=bilinear(win,u+.011+air*.01,z+.031+hash(i,9,55)*.063);
-     stroke([p,q],i%7?'#acdfffaf':'#ffffffdd',.91);
-    }
-    // Slow surface beads and trailing paths are separate from the falling streaks.
-    if(i%8===0){
-     const p=bilinear(win,u,.30+phase*.13),q=bilinear(win,u+.006,.33+phase*.19);
-     stroke([p,q],'#9eb8d35e',.62);
-     oval(...q,.0039,.0032,'#b3bad069');
-    }
-   }
-   f.restore();
-  }
-  // Warm distant apartment lights drift in visibility on their own clocks.
-  for(let i=0;i<15;i++){
-   const v=.60+(i%5)*.066, u=.789+Math.floor(i/5)*.038;
-   const p=bilinear(win,u,v);
-   if(p[0]<fabricEnd+.018)continue; // geometry behind the case is never drawn across it
-   const fade=.50+.5*Math.sin((t+hash(i,56,82)*100)/(4.7+(i%4)));
-   if(fade>.45)oval(...p,.0029,.0024,'#d4ac80'+Math.round(43+fade*126).toString(16).padStart(2,'0'));
-  }
-  if(!mob){
-   const pos=bilinear(win,.84+(Math.sin(t*.137+1)*.04),.88);
-   stroke([[pos[0]-.010,pos[1]],[pos[0]+.012,pos[1]-.002]],'#dc936483',.63);
-  }
-  f.save();f.beginPath();f.rect(fabricEnd*nx,0,(1-fabricEnd)*nx,ny);f.clip();
-  for(let i=0;i<19;i++){
-   const x=i*.0115, fold=Math.sin(i*.95);
-   const points=[[],[]];
-   for(let j=0;j<=7;j++){
-    const v=j/7;
-    const gust=wind(t-v*.78,i*.23);
-    const delta=-v*(.06+.065*breeze)+v*breeze*(gust*.13+.085*Math.sin(t*1.62-v*4+i*.04)+.035*Math.sin(t*2.6-v*5))+fold*.008;
-    points[0].push(bilinear(win,.832+x+delta+v*.062,-.061+v*.974));
-    points[1].push(bilinear(win,.846+x+delta+v*.066,-.061+v*.974));
-   }
-   const q=[...points[0],...points[1].reverse()];
-   const rim=(i%6===1||i%6===2), valley=i%6===4;
-   fill(q,linear(q[0],points[0][7],[[0,rim?'#fa8972':valley?'#311453':'#a2336a'],[.51,rim?'#ffca88':valley?'#581751':'#d44a79'],[1,rim?'#f26b67':valley?'#3e1758':'#ad316c']]));
-   if(rim&&i%2===1)stroke(points[0],lamp?'#ba93a785':'#8d779d65',.62);
-   if(i%4===0)stroke([points[0][7],q[8]],'#95788f',.48);
-  }
-  f.restore();
   // Glass reflections follow the observer. Screen remains visibly off until boot.
   f.save();path(rounded(screen),true);f.clip();
   const px=still?.5:clamp(pointer?.[0]??.5), py=still?.5:clamp(pointer?.[1]??.5);

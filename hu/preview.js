@@ -1,3 +1,4 @@
+import {createTide} from "./tide.js";
 import {Grid,effectArt} from './art.js';
 import {room as drawRoom,layout} from './cinematic-room.js';
 import {galaxy,tunnel,bodyArt} from './cinematic-space.js';
@@ -105,9 +106,10 @@ function start(q){
  const telemetry={frames:0,lastDrawMs:0,averageDrawMs:0,maxDrawMs:0,hiddenSkips:0,quality:'fine'};
  Object.defineProperty(app,'huTelemetry',{get:()=>({...telemetry})});
  const artCanvas=sel('.hu-art');
+ const tide=createTide(artCanvas);
  const touches=new Map(),cache=new Map(),cmdHistory=[],readingScroll=new Map();
  let historyAt=0;
- const reduce=()=>media.matches||paused,mobile=()=>art.w<650&&art.h>art.w*.95,time=()=>performance.now();
+ let optIn=false;const reduce=()=>paused||(media.matches&&!optIn),mobile=()=>art.w<650&&art.h>art.w*.95,time=()=>performance.now();
  const say=text=>{const live=sel('.hu-sr[role=status]');if(live&&live.textContent!==text)live.textContent=text;};
  const focus=el=>{if(el&&!el.hidden)el.focus({preventScroll:true})};
  const acts=name=>all('[data-do="'+name+'"]');
@@ -226,6 +228,7 @@ function start(q){
      const focusId=document.activeElement?.closest('.hu-planet')?.dataset.world;
      galaxy(art,v,{...cam,unit:pr.unit},worlds,pr.pos,{gravity,still:reduce(),focus:focusId,trace:phase==='galaxy'&&!reduce()&&time()-lastWheel>50?trail:null});
    }
+   tide(showScene?"hidden":phase,v,options,cam,time()-lastAim<1250);
    telemetry.frames++;
    const cost=time()-begin;telemetry.lastDrawMs=cost;
    telemetry.averageDrawMs+=(cost-telemetry.averageDrawMs)/telemetry.frames;
@@ -337,7 +340,7 @@ function start(q){
  function replace(next,url=location.href){try{history.replaceState({huA:next},'',url)}catch{}}
  function stash(){replace(snapshot());remember()}
  function chrome(){
-   acts('motion').forEach(n=>{n.textContent=paused?'Resume motion':media.matches?'Reduced motion':'Pause motion';n.setAttribute('aria-pressed',String(reduce()));});
+   acts('motion').forEach(n=>{n.textContent=reduce()?'Resume motion':'Pause motion';n.setAttribute('aria-pressed',String(reduce()));});
    acts('terminal').forEach(n=>n.hidden=phase==='room'||phase==='boot');
    acts('exit').filter(n=>n.closest('.hu-menu')).forEach(n=>n.hidden=phase==='room');
    acts('last-stop').forEach(n=>n.hidden=!lastStop||phase==='room');
@@ -640,7 +643,7 @@ function start(q){
    closeMenu(false);termFocus=el||document.activeElement;term.hidden=false;focus(input);
  }
  function motion(on){
-   paused=!on;write('hu-motion',paused?'off':'on');
+   optIn=on&&media.matches;paused=!on;write('hu-motion',paused?'off':'on');
    if(reduce()&&active)stop(true);if(reduce()&&phase==='boot')endBoot();
    trail=[];ship=null;aim=null;chrome();refresh();
  }
@@ -731,13 +734,13 @@ function start(q){
      else el.textContent=url;return;
    }
    const actions={power:()=>power(),skip:()=>phase==='boot'&&endBoot(),home,back,menu:()=>openMenu(el),'menu-close':()=>closeMenu(),terminal:()=>consoleToggle(el),'term-close':closeTerm,
-     exit,reconnect:online,'tour-start':startTour,'tour-toggle':tourPause,'tour-next':tourNext,'tour-stop':()=>{stopTour();say('Guided tour stopped');},plus:()=>zoom(1.18),minus:()=>zoom(1/1.18),center,'last-stop':()=>lastStop&&nav(lastStop),lamp:()=>deskAction('lamp'),rain:()=>deskAction('rain'),clock:()=>deskAction('clock'),sketch:()=>sketch(el),'sketch-close':()=>sketch(el),radar:()=>radar(e,el),room:()=>nav({view:'room'},{room:true,replace:true}),replay:()=>power(true),motion:()=>motion(paused),'skip-content':()=>focus(({room:()=>sel('.hu-start'),boot:()=>sel('.hu-boot button'),city:()=>sel('.hu-city-heading'),reader:()=>reader,world:()=>worldView,exit:()=>sel('.hu-reconnect button')})[phase]?.()||map)};
+     exit,reconnect:online,'tour-start':startTour,'tour-toggle':tourPause,'tour-next':tourNext,'tour-stop':()=>{stopTour();say('Guided tour stopped');},plus:()=>zoom(1.18),minus:()=>zoom(1/1.18),center,'last-stop':()=>lastStop&&nav(lastStop),lamp:()=>deskAction('lamp'),rain:()=>deskAction('rain'),clock:()=>deskAction('clock'),sketch:()=>sketch(el),'sketch-close':()=>sketch(el),radar:()=>radar(e,el),room:()=>nav({view:'room'},{room:true,replace:true}),replay:()=>power(true),motion:()=>motion(reduce()),'skip-content':()=>focus(({room:()=>sel('.hu-start'),boot:()=>sel('.hu-boot button'),city:()=>sel('.hu-city-heading'),reader:()=>reader,world:()=>worldView,exit:()=>sel('.hu-reconnect button')})[phase]?.()||map)};
    if(actions[el.dataset.do]){e.preventDefault();actions[el.dataset.do]()}
  });
  const xy=e=>[e.clientX,e.clientY];
  app.addEventListener('pointermove',e=>{
    pointer=[e.clientX/art.w,e.clientY/art.h];
-   if(phase==='galaxy'&&!reduce()&&e.pointerType==='mouse'&&gravity){aim=xy(e);lastAim=time();}
+   if(!reduce()&&e.pointerType==='mouse'){lastAim=time();if(phase==='galaxy'&&gravity)aim=xy(e);}
    if(phase==='room'||phase==='galaxy')refresh();
  },{passive:true});
  map.addEventListener('pointerdown',e=>{
@@ -824,7 +827,7 @@ function start(q){
    if(document.hidden){if(tour&&!tour.paused){clearTimeout(tour.timer);++tourToken;tour.remaining=Math.max(0,tour.remaining-(time()-tour.scheduled));}telemetry.hiddenSkips++;if(frame)cancelAnimationFrame(frame);frame=0;release();}
    else{prev=time();if(tour&&!tour.paused)tourSchedule(tour.remaining);refresh();}
  });
- media.addEventListener('change',()=>{if(reduce()){if(phase==='boot')endBoot();if(active)stop(true);if(qualityMode==='balanced'){qualityMode='fine';telemetry.quality='fine';if(art.setProfile(fineProfile)&&phase==='room')roomPlace();}}chrome();refresh();});
+ media.addEventListener('change',()=>{optIn=false;if(reduce()){if(phase==='boot')endBoot();if(active)stop(true);if(qualityMode==='balanced'){qualityMode='fine';telemetry.quality='fine';if(art.setProfile(fineProfile)&&phase==='room')roomPlace();}}chrome();refresh();});
  let initial=fromURL(q),saved=null;
  try{saved=JSON.parse(read('hu-last')||'null')}catch{}
  const ok=saved&&['galaxy','world','detail'].includes(saved.view)&&(saved.view==='galaxy'||getWorld(saved.world))&&
