@@ -31,13 +31,14 @@ body:not(.still) article:is(:hover,:focus-within) .ascii span{animation:wave 1.6
  .sceneButtons{font-size:13px}
 }
 
-/* CRT cut between same-origin documents. Native navigation stays intact. */
+/* Only the destination homepage runs the CRT return animation. */
 @view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){display:none}
 @media(prefers-reduced-motion:no-preference){
- ::view-transition{background:#000}
- ::view-transition-group(root){animation:none}
- ::view-transition-old(root){mix-blend-mode:normal;animation:tv-off .5s ease-in both}
- ::view-transition-new(root){mix-blend-mode:normal;animation:tv-on .5s step-end both}
+ :root:has(#shutdown)::view-transition{background:#000}
+ :root:has(#shutdown)::view-transition-old(root){display:block;animation:tv-off .5s ease-in both}
+ :root:has(#shutdown)::view-transition-new(root){animation:tv-on .5s step-end both}
  @keyframes tv-off{
   0%{transform:none}
   40%,50%{transform:scale(1,.004);filter:brightness(4) contrast(0) brightness(2)}
@@ -45,8 +46,4 @@ body:not(.still) article:is(:hover,:focus-within) .ascii span{animation:wave 1.6
   100%{transform:scale(0);opacity:0}
  }
  @keyframes tv-on{from{opacity:0}to{opacity:1}}
-}
-@media(prefers-reduced-motion:reduce){
- ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
- ::view-transition-old(root){display:none}
 }
