@@ -1,48 +1,45 @@
-(async()=>{
-const {ACCOUNT:user,syncActivity}=await import('/hu/activity-source.js')
+(()=>{
 const get=id=>document.getElementById(id)
+const user='Harshit-2118',projects=['llm-budget-lab','ReviewSense-IMDB','IPO-Analysis','quasi-hex-project','quantum-safe']
 function node(tag,str='',css=''){let el=document.createElement(tag);el.textContent=str;if(css)el.className=css;return el}
 function link(text,url){let el=node('a',text);el.href=url;return el}
 function paint(data){
- const entries=data.days,knownDays=entries.filter(d=>d.count!==null)
- let sum=0,peak=Math.max(1,...knownDays.map(d=>d.count)),grid=get('days')
- const hadFocus=grid.contains(document.activeElement);
- const selectedDate=grid.querySelector('[tabindex="0"]')?.dataset.day;
- const selected=entries.findIndex(d=>d.date===selectedDate)
+ if(!data||!data.days||!data.stats?.length||!Array.isArray(data.commits)||!data.credits||!Date.parse(data.updated))throw Error()
+ const entries=Object.entries(data.days).sort(([a],[b])=>a.localeCompare(b)).filter(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isInteger(v)).slice(-30)
+ if(entries.length!==30)throw Error()
+ let sum=0,peak=Math.max(1,...entries.map(a=>a[1])),grid=get('days')
  grid.replaceChildren()
- let note=(date,v)=>get('dayInfo').textContent=date+' · '+(v===null?'No observation':v+' contribution'+(v===1?'':'s'))
- entries.forEach(({date,count:v},i)=>{
-  let day=node('button',v===null?'?':date.slice(-2))
-  day.dataset.day=date;day.dataset.count=v??''
+ let note=(date,v)=>get('dayInfo').textContent=date+' · '+v+' contribution'+(v===1?'':'s')
+ entries.forEach(([date,v],i)=>{
+  let day=node('button',date.slice(-2))
   day.style.color=v&&30+65*Math.sqrt(v/peak)>46?'black':'white'
-  if(v!==null)sum+=v
-  day.title=date+' · '+(v===null?'No observation':v);day.setAttribute('aria-label',date+', '+(v===null?'no observation':v+' contributions'))
-  day.tabIndex=i===(selected<0?entries.length-1:selected)?0:-1
+  sum+=v;day.title=date+' · '+v;day.setAttribute('aria-label',date+', '+v+' contributions')
+  day.tabIndex=i===entries.length-1?0:-1
   day.style.background=v?'hsl(0 0% '+(30+65*Math.sqrt(v/peak))+'%)':'#202020'
   day.onpointerenter=day.onclick=()=>note(date,v)
   day.onfocus=()=>{grid.querySelectorAll('[tabindex="0"]').forEach(d=>d.tabIndex=-1);day.tabIndex=0;note(date,v)}
   day.onkeydown=e=>{let columns=getComputedStyle(grid).gridTemplateColumns.split(' ').length;let delta={ArrowLeft:-1,ArrowRight:1,ArrowDown:columns,ArrowUp:-columns}[e.key];if(delta){e.preventDefault();grid.children[i+delta]?.focus()}}
   grid.append(day)
  })
- const range=entries[0].date+' to '+entries.at(-1).date+' UTC'
- get('count').textContent=knownDays.length?sum.toLocaleString('en')+' recorded contributions across '+knownDays.length+' of 30 dates · '+range:'No observations in this 30-day window · '+range
- const day=entries[selected<0?entries.length-1:selected];note(day.date,day.count);
- get('scrollDays').scrollLeft=get('scrollDays').scrollWidth
+ get('count').textContent=sum.toLocaleString('en')+' contributions · '+entries[0][0]+' to '+entries.at(-1)[0]
+ note(...entries.at(-1));get('scrollDays').scrollLeft=get('scrollDays').scrollWidth
  const stats=get('repos'),recent=get('recent')
  stats.replaceChildren();recent.replaceChildren()
  for(let p of data.stats){
+  if(!projects.includes(p.name))continue
   let row=link('','https://github.com/'+user+'/'+p.name)
-  row.append(node('b',p.name),node('small',(typeof p.language==='string'?p.language+' · ':'')+p.stars+' ★ · '+p.forks+' forks'));stats.append(row)
+  row.append(node('b',p.name),node('small',(p.language||'')+' · '+p.stars+' ★ · '+p.forks+' forks'));stats.append(row)
  }
  for(let a of data.commits){
+  if(a.date.slice(0,10)<entries[0][0]||!projects.includes(a.name)||!/^[a-f0-9]{40}$/.test(a.sha))continue
   let row=link('','https://github.com/'+user+'/'+a.name+'/commit/'+a.sha)
   row.append(node('small',a.date.slice(0,10)+' · '+a.name+' / '+a.sha.slice(0,7)),node('span',a.title));recent.append(row)
  }
- if(!recent.childElementCount)recent.textContent=knownDays.length?'No captured project commits in this period.':'Recent commits cannot be confirmed from this snapshot.'
+ if(!recent.childElementCount)recent.textContent='No project commits in this period.'
  const known=new Set([...document.querySelectorAll('.credit:not(.auto) a[href*="/pull/"]')].map(a=>a.href.toLowerCase()))
  document.querySelectorAll('.credit.auto').forEach(a=>a.remove())
  let authored=2,co=2
- for(let item of [...data.credits].sort((a,b)=>b.date.localeCompare(a.date))){
+ for(let item of data.credits.sort((a,b)=>b.date.localeCompare(a.date))){
   const parts=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/pull\/(\d+)$/.exec(item.url)
   if(!parts||known.has(item.url.toLowerCase())||!['author','co-author'].includes(item.role))continue
   let box=node('div','','credit auto'),col=node('div'),meta=node('small')
@@ -54,18 +51,17 @@ function paint(data){
  }
  document.querySelector('#contributions span').textContent=known.size+' MERGED PULL REQUESTS'
  get('split').textContent=authored+' authored / '+co+' co-authored'
- get('stamp').textContent=(data.stale?'Stale GitHub snapshot · ':'GitHub snapshot · ')+new Date(data.updated).toISOString().slice(0,16).replace('T',' ')+' UTC'
+ get('stamp').textContent='GitHub snapshot · '+new Date(data.updated).toISOString().slice(0,16).replace('T',' ')+' UTC'
  get('publicData').hidden=false;get('scrollDays').scrollLeft=get('scrollDays').scrollWidth
- if(hadFocus)grid.children[selected<0?entries.length-1:selected].focus({preventScroll:true})
 }
-let current=null,loading=false;
+let current=0
 async function sync(){
- if(loading)return;
- loading=true;
- try{
-   const found=await syncActivity({current,update(data){paint(data);current=data;}});
-   if(!found&&!current)get('stamp').textContent='Activity unavailable · see GitHub ↗'
- }finally{loading=false;}
+ for(let url of ['activity.json','https://raw.githubusercontent.com/Harshit-2118/harshit-2118.github.io/orbit-data/activity.json']){
+  try{let res=await fetch(url,{credentials:'omit',cache:'no-cache',signal:AbortSignal.timeout(10000)});if(!res.ok)continue
+   const data=await res.json();if(Date.parse(data.updated)>current){paint(data);current=Date.parse(data.updated)}
+  }catch{}
+ }
+ if(!current)get('stamp').textContent='Activity unavailable · see GitHub ↗'
 }
 sync();setInterval(()=>{if(!document.hidden)sync()},3600000)
-})().catch(()=>{const stamp=document.getElementById('stamp');if(stamp)stamp.textContent='Activity unavailable · see GitHub ↗';})
+})()
