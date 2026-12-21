@@ -1,0 +1,154 @@
+/* Phosphor Observatory: editorial plates, not a universal destination sidebar. */
+#hu-app .hu-interior{
+ --sheet:clamp(18px,6vw,100px);
+ --ink:#f0f0f0;
+ position:absolute;inset:0;width:auto;margin:0;padding:0;overflow:visible;background:none;border:0;color:var(--ink);pointer-events:none;
+ display:block;font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace;
+}
+#hu-app .hu-interior :is(.hu-ip-title,.hu-ip-caption,.hu-ip-rail,.hu-ip-index,.hu-ip-lens,.hu-ip-manual,.hu-ip-radio){position:absolute;pointer-events:auto;min-width:0}
+#hu-app .hu-interior :where(h2,h3){color:#f4f4f4;margin:0}
+#hu-app .hu-interior .hu-ip-title h2{font-size:clamp(35px,5.4vw,84px);font-weight:600;letter-spacing:-.073em;line-height:.94;margin:.46rem 0 1.02rem;max-width:13ch;text-wrap:balance}
+#hu-app .hu-interior .hu-ip-title p:not(.hu-world-kicker){font-size:clamp(13px,1.18vw,18px);line-height:1.55;max-width:43ch;margin:0;color:#d6d6d6}
+#hu-app .hu-interior .hu-world-kicker{margin:0;letter-spacing:.18em;font-size:11px;line-height:1.38;color:#aaa}
+#hu-app .hu-interior :where(p, li, label){font-size:clamp(12px,1vw,15px);line-height:1.55}
+#hu-app .hu-interior :where(button, a, summary, input, select):focus-visible{outline:2px solid #eee;outline-offset:3px}
+#hu-app .hu-interior :where(.hu-ip-rail,.hu-ip-caption,.hu-ip-index,.hu-ip-lens,.hu-ip-radio) :is(button,a,summary){
+ color:#f0f0f0;display:inline-flex;align-items:center;min-height:42px;border:0;border-radius:0;background:none;font:inherit;font-size:.81rem;padding:.1rem .4rem;text-decoration:none;
+}
+#hu-app .hu-interior :where(.hu-ip-rail,.hu-ip-caption,.hu-ip-index,.hu-ip-lens,.hu-ip-radio) :is(button,a,summary):hover{text-decoration:underline;text-underline-offset:.23em}
+#hu-app .hu-interior :is(button[aria-pressed=true],a[aria-current=true]){box-shadow:inset 0 -1px #d7d7d7}
+#hu-app .hu-interior :where(.hu-ip-rail,.hu-ip-caption,.hu-ip-index,.hu-ip-lens,.hu-ip-radio) :where(p){margin:.35rem 0}
+#hu-app .hu-interior .hu-ip-caption{padding-block:.8rem;border-top:1px solid #626262}
+#hu-app .hu-interior .hu-ip-rail{background:linear-gradient(transparent,#050505 18%);border-top:1px solid #5a5a5a}
+#hu-app .hu-interior .hu-ip-ledger{margin:0;min-width:0}
+#hu-app .hu-interior .hu-ip-ledger summary{cursor:pointer}
+#hu-app .hu-interior .hu-ip-ledger summary::before{content:"+";color:#aaa;margin-right:.65em}
+#hu-app .hu-interior .hu-ip-ledger[open] summary::before{content:"−"}
+#hu-app .hu-interior .hu-ip-contents{max-height:min(55dvh,500px);overflow:auto;overscroll-behavior:contain;background:#080808;padding:.65rem clamp(.65rem,1.55vw,1.4rem) .85rem}
+#hu-app .hu-interior .hu-ip-contents :where(h3,p){max-width:68ch}
+#hu-app .hu-interior .hu-personal-sr{pointer-events:none}
+#hu-app .hu-world .hu-ip-title{z-index:1}
+#hu-app .hu-world :is(.hu-ip-caption,.hu-ip-rail,.hu-ip-lens,.hu-ip-radio,.hu-ip-index,.hu-ip-manual){z-index:2}
+
+/* A framed limb, a tracks-level caption, an overhead chart, a publication plate,
+   a low cockpit deck, a radio desk, and a left-hand archive all have their own axes. */
+#hu-app .hu-ip-about .hu-ip-title{left:var(--sheet);top:24%;width:min(38vw,530px)}
+#hu-app .hu-ip-about .hu-ip-caption{left:var(--sheet);bottom:8%;width:min(36vw,512px)}
+#hu-app .hu-ip-about .hu-personal-status{border:0;padding:0;background:none;line-height:1.5;max-width:38ch}
+#hu-app .hu-ip-about .hu-personal-controls{gap:.12rem .45rem;margin:.3rem 0}
+#hu-app .hu-ip-about .hu-ip-contents{background:#090909;box-shadow:0 3px 16px #000;padding-top:.35rem}
+#hu-app .hu-ip-experience .hu-ip-title{left:var(--sheet);top:16%;width:min(56vw,700px)}
+#hu-app .hu-ip-experience .hu-ip-title h2{max-width:none;font-size:clamp(35px,4.7vw,69px)}
+#hu-app .hu-ip-experience .hu-ip-rail{bottom:5%;left:var(--sheet);right:var(--sheet);padding-block:.4rem .65rem;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr);gap:0 2rem}
+#hu-app .hu-ip-experience .hu-personal-stations{grid-row:1}
+#hu-app .hu-ip-experience .hu-personal-station{grid-column:2;grid-row:1 / 4;border:0;margin:0;padding:.5rem 0 0 1.4rem;border-left:1px solid #5a5a5a}
+#hu-app .hu-ip-experience .hu-personal-status{border:0;background:none;padding:0;margin:.25rem 0;font-size:12px}
+#hu-app .hu-ip-experience .hu-personal-controls{margin:.12rem 0;gap:.1rem .26rem}
+#hu-app .hu-ip-experience .hu-personal-caution{font-size:12px;color:#aaa}
+#hu-app .hu-ip-contributions .hu-ip-title{left:var(--sheet);top:15%;width:min(77vw,830px)}
+#hu-app .hu-ip-contributions .hu-ip-title h2{font-size:clamp(35px,4.7vw,72px);max-width:none}
+#hu-app .hu-ip-contributions .hu-ip-rail{left:var(--sheet);right:var(--sheet);bottom:4.5%;padding:.4rem 0 .45rem;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1rem;align-items:center}
+#hu-app .hu-ip-contributions .hu-pw-legend{grid-column:1 / -1;margin:.25rem 0}
+#hu-app .hu-ip-contributions .hu-pw-meta{grid-column:1 / -1;margin:.15rem 0;font-size:11px}
+#hu-app .hu-ip-contributions .hu-pw-filters{margin:0;gap:.1rem}
+#hu-app .hu-ip-contributions .hu-pw-filters button[aria-pressed=true]{background:none;color:#fff}
+#hu-app .hu-ip-contributions .hu-ip-ledger{grid-column:1 / -1}
+#hu-app .hu-ip-contributions .hu-pw-records{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));margin:.15rem 0 .5rem}
+#hu-app .hu-ip-contributions .hu-pw-records button{display:grid;min-height:47px;border-bottom:1px solid #414141}
+#hu-app .hu-ip-contributions .hu-pw-detail{margin:.6rem 0;padding:.7rem 0;border-bottom:0}
+#hu-app .hu-ip-research .hu-ip-title{left:var(--sheet);bottom:25%;width:min(40vw,580px)}
+#hu-app .hu-ip-research .hu-ip-caption{left:var(--sheet);bottom:7%;width:min(44vw,615px)}
+#hu-app .hu-ip-research .hu-ip-lens{right:var(--sheet);top:16%;width:min(25vw,275px)}
+#hu-app .hu-ip-research .hu-archive-instrument{border:0;padding:0;background:none}
+#hu-app .hu-ip-research .hu-archive-terminal{border:0;padding:0;margin:0;background:none}
+#hu-app .hu-ip-research .hu-archive-terminal h3{line-height:1.28;font-size:clamp(17px,2vw,27px)}
+#hu-app .hu-ip-research .hu-archive-citation{margin:.8rem 0;line-height:1.7}
+#hu-app .hu-ip-github .hu-ip-title{left:var(--sheet);top:16%;width:min(30vw,445px)}
+#hu-app .hu-ip-github .hu-ip-title h2{font-size:clamp(34px,4.6vw,70px)}
+#hu-app .hu-ip-github .hu-ip-rail{left:var(--sheet);right:var(--sheet);bottom:5%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 1rem}
+#hu-app .hu-ip-github .hu-ip-ledger{grid-column:1 / -1}
+#hu-app .hu-ip-github .hu-pw-status{margin:.45rem 0;padding-left:.65rem}
+#hu-app .hu-ip-github .hu-pw-calendar{max-width:640px}
+#hu-app .hu-ip-github .hu-ip-github-data{max-width:800px;margin:0 auto}
+#hu-app .hu-ip-contact .hu-ip-title{left:var(--sheet);top:25%;width:min(35vw,520px)}
+#hu-app .hu-ip-contact .hu-ip-radio{left:var(--sheet);bottom:7%;width:min(52vw,730px);border-top:2px solid #8b8b8b;padding:.7rem .05rem;background:linear-gradient(90deg,#080808 70%,transparent)}
+#hu-app .hu-ip-contact .hu-archive-instrument{padding:0;background:none;border:0;margin:0}
+#hu-app .hu-ip-contact .hu-archive-frequencies{display:flex;flex-wrap:wrap;gap:.15rem .55rem}
+#hu-app .hu-ip-contact .hu-archive-frequencies label{border:0;background:none;min-height:40px;padding:.1rem}
+#hu-app .hu-ip-contact .hu-archive-frequencies label:has(:checked){box-shadow:inset 0 -1px #eee;color:#fff}
+#hu-app .hu-ip-contact .hu-archive-actions{gap:0 .3rem}
+#hu-app .hu-ip-notes .hu-ip-title{left:var(--sheet);top:20%;width:min(36vw,530px)}
+#hu-app .hu-ip-notes .hu-ip-index{left:var(--sheet);top:47%;bottom:6%;width:min(38vw,590px);overflow:auto;overscroll-behavior:contain;padding-right:.45rem}
+#hu-app .hu-ip-notes .hu-archive-index a{display:grid;grid-template-columns:2.15rem 1fr;border-bottom:1px solid #575757;min-height:45px;padding:.3rem 0}
+#hu-app .hu-ip-notes .hu-archive-index a[aria-current]{background:none}
+#hu-app .hu-ip-notes .hu-archive-copy input[type=search],#hu-app .hu-ip-notes input[type=search]{min-height:42px;border:0;border-bottom:1px solid #777;padding-inline:.55rem}
+#hu-app .hu-ip-notes .hu-archive-belt-surface{inset:13% 1% 10% 40%}
+#hu-app .hu-ip-github .hu-pw-calendar button{display:grid;color:var(--hu-pw-ink,#fff);background:rgba(255,255,255,var(--hu-pw-level,.04));border:1px solid #666}
+#hu-app .hu-ip-github .hu-pw-calendar button[data-count=""]{background:repeating-linear-gradient(120deg,#101010,#101010 3px,#252525 4px,#101010 5px)}
+
+/* The street signs and the reading folio are genuinely different from world controls. */
+#hu-app .hu-city-heading{left:var(--interior-pad,6.2vw);top:14%;max-width:min(70vw,690px)}
+#hu-app .hu-city-heading h2{font:600 clamp(39px,6.1vw,91px)/.95 "IBM Plex Mono","DejaVu Sans Mono",monospace;letter-spacing:-.076em;margin:.4rem 0 .85rem}
+#hu-app .hu-city-heading p{font-size:clamp(12px,1.2vw,16px);color:#ccc}
+#hu-app .hu-dock{left:var(--interior-pad,6.2vw);right:var(--interior-pad,6.2vw);bottom:4%;border:0;border-top:1px solid #777;background:linear-gradient(transparent,#050505 22%);padding:.3rem 0 .35rem}
+#hu-app .hu-dock>div{gap:.25rem .65rem}
+#hu-app .hu-dock a{border:0;border-right:1px solid #3c3c3c;padding:.3rem .6rem .15rem 0}
+#hu-app .hu-dock a:hover{text-decoration:underline;text-underline-offset:.23em}
+#hu-app .hu-dock a:last-child{border:0}
+#hu-app .hu-building span{border:0;border-top:1px solid #a3a3a3;background:#080808ed;padding:.25rem .42rem;letter-spacing:.04em}
+#hu-app .hu-reader{background:linear-gradient(90deg,#050505dc,#070707f3 16% 84%,#050505dc)}
+#hu-app .hu-paper{border:0;background:#080808;max-width:900px;padding-inline:clamp(18px,7vw,88px)}
+#hu-app .hu-panel-head{position:sticky;top:0;z-index:4;background:#080808}
+#hu-app .hu-paper h1{line-height:1.06;font-size:clamp(28px,4.3vw,61px);max-width:19ch;text-wrap:balance}
+#hu-app .hu-paper p{line-height:1.76}
+#hu-app .hu-paper .hu-project-enhancement{border-color:#555}
+
+@media(max-width:760px){
+ #hu-app .hu-interior{--sheet:clamp(15px,4.8vw,33px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;top:var(--mobile-art,44%);bottom:0;padding:0 var(--sheet) 1.1rem;background:linear-gradient(transparent 0,#060606 2.2rem);display:block}
+ #hu-app .hu-interior :is(.hu-ip-title,.hu-ip-caption,.hu-ip-rail,.hu-ip-index,.hu-ip-lens,.hu-ip-manual,.hu-ip-radio){position:relative;inset:auto;width:100%;margin:.56rem 0;display:block;max-height:none;overflow:visible}
+ #hu-app .hu-interior .hu-ip-title h2{font-size:clamp(31px,8.9vw,53px);letter-spacing:-.062em;max-width:16ch;text-wrap:pretty;margin:.33rem 0 .75rem}
+ #hu-app .hu-interior .hu-ip-title p:not(.hu-world-kicker){font-size:13px}
+ #hu-app .hu-interior .hu-ip-rail,#hu-app .hu-interior .hu-ip-radio{padding-block:.45rem;background:none;display:block}
+ #hu-app .hu-interior .hu-ip-contents{max-height:none;overflow:visible;background:none;box-shadow:none;padding-inline:0}
+ #hu-app .hu-interior .hu-ip-rail .hu-pw-legend{padding-bottom:.25rem}
+ #hu-app .hu-interior .hu-ip-lens{border-top:1px solid #555;padding:.15rem 0 0}
+ #hu-app .hu-ip-experience .hu-personal-station{border:0;border-top:1px solid #535353;padding:.55rem 0 0}
+ #hu-app .hu-ip-contributions{--mobile-art:42%}
+ #hu-app .hu-ip-experience{--mobile-art:44%}
+ #hu-app .hu-ip-research{--mobile-art:47%}
+ #hu-app .hu-ip-github{--mobile-art:45%}
+ #hu-app .hu-ip-contact{--mobile-art:50%}
+ #hu-app .hu-ip-notes{--mobile-art:43%}
+ #hu-app .hu-ip-about{--mobile-art:51%}
+ #hu-app .hu-city-heading{top:10%;left:5%;max-width:87%}
+ #hu-app .hu-city-heading h2{font-size:clamp(35px,9vw,53px)}
+ #hu-app .hu-dock{left:5%;right:5%;bottom:2%;font-size:12px}
+ #hu-app .hu-dock>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #hu-app .hu-dock a{min-height:38px;font-size:11px}
+ #hu-app .hu-dock a span{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #hu-app .hu-interior{inset:41% 0 0;margin:0;padding:.3rem clamp(15px,5vw,50px) 1.2rem;background:linear-gradient(transparent,#060606 2.6rem);overflow:auto;overscroll-behavior:contain;pointer-events:auto}
+ #hu-app .hu-interior :is(.hu-ip-title,.hu-ip-caption,.hu-ip-rail,.hu-ip-index,.hu-ip-lens,.hu-ip-radio){position:relative;inset:auto;width:auto;max-height:none;overflow:visible;margin:.45rem 0;display:block}
+ #hu-app .hu-interior .hu-ip-title h2{font-size:clamp(27px,5vw,44px)}
+ #hu-app .hu-interior .hu-ip-contents{max-height:none;overflow:visible}
+}
+#hu-app .hu-world[data-world=notes] .hu-archive-belt-surface{inset:13% 1% 10% 40%}
+@media(max-width:760px){#hu-app .hu-world[data-world=notes] .hu-archive-belt-surface{inset:14% 0 58%}}
+#hu-app .hu-ip-contact .hu-archive-frequencies input[type=radio]{width:1rem;min-width:1rem;height:1rem;flex:0 0 1rem;accent-color:#f1f1f1}
+@media(min-width:1080px){
+ #hu-app .hu-city-heading{top:12%;width:min(76vw,1100px);max-width:none}
+ #hu-app .hu-city-heading h2{font-size:clamp(48px,5.8vw,90px)}
+}
+#hu-app .hu-interior.hu-archive-copy .hu-archive-actions :is(a,button){border:0;background:none;padding-inline:0;margin-right:.75em;text-decoration:underline;text-underline-offset:.24em;min-height:43px}
+#hu-app .hu-interior.hu-archive-copy .hu-archive-actions :is(a,button):hover{background:none;color:#fff}
+#hu-app .hu-interior.hu-personal-copy .hu-personal-controls button[aria-pressed=true]{background:none;color:#fff;border:0;box-shadow:inset 0 -1px #ddd}
+#hu-app .hu-ip-notes .hu-ip-title h2{font-size:clamp(35px,5.1vw,75px)}
+#hu-app .hu-ip-notes .hu-ip-index{top:50%}
+#hu-app .hu-ip-github .hu-ip-title p:not(.hu-world-kicker){max-width:33ch}
+#hu-app .hu-ip-github .hu-pw-meta{grid-column:1 / -1}
+@media(max-width:760px){
+ #hu-app .hu-ip-notes .hu-ip-index{top:auto}
+ #hu-app .hu-ip-notes .hu-ip-title h2{font-size:clamp(31px,8.9vw,53px)}
+}
+@media(max-height:540px) and (orientation:landscape){#hu-app .hu-ip-notes .hu-ip-index{top:auto}}
