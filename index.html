@@ -70,19 +70,21 @@ html:has(#shutdown[open]){overflow:hidden}
 #shutdown{border:0;padding:0;background:transparent;width:100%;height:100%;max-width:none;max-height:none;text-align:center}
 #shutdown[open]{display:grid;place-items:center}
 #shutdown::backdrop{background:transparent}
-#shutdown::before,#shutdown::after{content:"";position:absolute;inset:0;background:black;pointer-events:none}
-#shutdown::after{height:2px;top:calc(50% - 1px);background:white;box-shadow:0 0 12px 2px white;opacity:0}
+
+#shutdown[open]{background:#000}
+#shutdown #collapse{visibility:visible;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#shutdown::after{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;background:white;box-shadow:0 0 12px 2px white;opacity:0;pointer-events:none}
 #shutdown div{position:relative}
 #shutdown strong{display:block;letter-spacing:.22em;font-size:clamp(15px,4vw,22px);text-shadow:0 0 10px #fff6}
 #shutdown small{display:block;margin:10px 0 24px}
 #shutdown button{float:none;padding:10px 14px}
 @media(prefers-reduced-motion:no-preference){
- body:not(.still) #shutdown[open]::before{animation:shutter .46s cubic-bezier(.65,0,.35,1)}
- body:not(.still) #shutdown[open]::after{animation:beam 1.12s ease-in-out}
- body:not(.still) #shutdown[open] div{animation:signoff .32s 1.12s backwards}
+ body:not(.still) #shutdown[open] #collapse{animation:shutter .5s 1s forwards}
+ body:not(.still) #shutdown[open]::after{animation:beam .5s 1s}
+ body:not(.still) #shutdown[open] div{animation:signoff .16s 1.5s backwards}
 }
-@keyframes shutter{from{clip-path:polygon(0 0,100% 0,100% 0,0 0,0 100%,100% 100%,100% 100%,0 100%)}to{clip-path:polygon(0 0,100% 0,100% 51%,0 51%,0 49%,100% 49%,100% 100%,0 100%)}}
-@keyframes beam{0%,35%{opacity:0}42%,50%{opacity:1;transform:scale(1,1)}76%,84%{opacity:1;transform:scale(.005,2)}100%{opacity:0;transform:scale(0,0)}}
+@keyframes shutter{0%{transform:scaleY(1)}42%,100%{transform:scaleY(0)}}
+@keyframes beam{0%,27%{opacity:0}40%,50%{opacity:1;transform:scale(1,1)}78%,84%{opacity:1;transform:scale(.005,2)}100%{opacity:0;transform:scale(0,0)}}
 @keyframes signoff{from{opacity:0;transform:translateY(5px)}}
 </style><link rel="stylesheet" href="space.css"><link rel="alternate" type="application/rss+xml" title="Engineering notes" href="/feed.xml"></head>
 <body><a class="skiplink" href="#work">Skip to projects</a><main id="home">
@@ -120,7 +122,7 @@ html:has(#shutdown[open]){overflow:hidden}
 </main><canvas id="planet" aria-hidden="true"></canvas><button id="skip" hidden>[ skip intro ]</button>
 <div id="rain" hidden><canvas id="drops" aria-hidden="true"></canvas><button id="endRain">[ exit · Esc ]</button></div><dialog aria-label="Contact Harshit Upadhyay"><button id="close">[ close ]</button>$ contact<a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">Message me on LinkedIn ↗</a><a href="https://github.com/Harshit-2118">GitHub / Harshit-2118 ↗</a></dialog>
 <dialog id="scene" aria-labelledby="titleScene"><header><strong id="titleScene">ORBIT</strong><button id="sceneClose">[ exit · Esc ]</button></header><canvas id="vista" aria-hidden="true"></canvas><footer><button data-scene="blackhole">[ blackhole ]</button><button data-scene="landscape">[ landscape ]</button></footer></dialog>
-<dialog id="shutdown" aria-labelledby="offline"><div><strong id="offline">SESSION CLOSED</strong><small>harshit@earth:~$ logout</small><button autofocus id="reconnect">[ reconnect ]</button></div></dialog>
+<dialog id="shutdown" aria-labelledby="offline"><canvas id="collapse" aria-hidden="true"></canvas><div><strong id="offline">SESSION CLOSED</strong><small>harshit@earth:~$ logout</small><button autofocus id="reconnect">[ reconnect ]</button></div></dialog>
 <script src="space.js"></script>
 <script>
 const $=s=>document.querySelector(s), canvas=$('#planet'), c=canvas.getContext('2d'), main=$('main'),skip=$('#skip'),pause=$('#pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),dialog=$('dialog[aria-label]')
@@ -236,12 +238,56 @@ cmd.onkeydown=e=>{
 const shutdown=$('#shutdown')
 $('#exitBtn').onclick=()=>run('exit')
 $('#reconnect').onclick=()=>shutdown.close()
+function collapsePC(){
+ const screen=$('#collapse'),ctx=screen.getContext('2d')
+ const w=screen.width=innerWidth*2,h=screen.height=innerHeight*2
+ const scale=Math.min(w/540,h/340,3.5)
+ ctx.setTransform(scale,0,0,scale,w/2,h/2)
+ const pc=[
+ '  .-----------------.','  | .-------------. |','  | |             | |',
+ '  | | HU.EXE  >_  | |','  | |             | |','  | \'-------------\' |',
+ '  |______________o__|','        |_____|','   _____|_____|_____',
+ '  / [][][][][][][] /',' /_____SPACE______/']
+ const start=performance.now()
+ function frame(now){
+  if(!shutdown.open)return
+  const t=Math.min(1,(now-start)/1000)
+  ctx.clearRect(-w/scale,-h/scale,2*w/scale,2*h/scale)
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff'
+  const cx=112*(1-t*t)
+  ctx.font='bold 8px monospace'
+  for(let i=0;i<520;i++){
+   const a=i*2.4+t*(2+i%4),r=53+(i%37)*1.8
+   const x=Math.cos(a)*r,y=Math.sin(a)*r*(i%3?.21:.88)-x*.22
+   if(Math.hypot(x,y)<42)continue
+   ctx.globalAlpha=.28+.7*(i%13)/12
+   ctx.fillText(' .:+*#'[i%6],cx+x,y)
+  }
+  ctx.globalAlpha=1
+  for(let i=0;i<76;i++){
+   const a=i*Math.PI/38+t*2
+   ctx.fillText(i%3?'*':'@',cx+42*Math.cos(a),42*Math.sin(a))
+  }
+  pc.forEach((line,j)=>[...line].forEach((char,i)=>{
+   if(char===' ')return
+   const p=Math.max(0,Math.min(1,(t-.12-(21-i)*.012-j*.005)/.57))
+   if(p===1)return
+   const x=-128+(i-10)*9-cx,y=(j-5)*16
+   const a=p*p*4.6,d=1-p*p
+   ctx.font='bold '+(16-10*p)+'px monospace'
+   ctx.fillText(char,cx+(x*Math.cos(a)-y*Math.sin(a))*d,(x*Math.sin(a)+y*Math.cos(a))*d)
+  }))
+  if(t<1)collapsePC.id=requestAnimationFrame(frame)
+ }
+ frame(start)
+}
+shutdown.onclose=()=>{cancelAnimationFrame(collapsePC.id);$('#collapse').width=1}
 function run(s){
  s=s.toLowerCase().trim();cmd.value=''
  if(!s)return
  $('#profileArt').hidden=s!=='neofetch'
  past.push(s);if(past.length>50)past.shift();pos=past.length
- if(s==='exit'){log.textContent='';shutdown.showModal();return}
+ if(s==='exit'){log.textContent='';shutdown.showModal();if(!paused&&!reduce.matches)collapsePC();return}
  if(s==='theme crt'||s==='theme normal')crt(s==='theme crt')
  if(s==='sudo hire-me'){$('#reach').click();return}
  if(s==='42'){log.textContent='42 — Signal received. Welcome, hitchhiker.';return}
