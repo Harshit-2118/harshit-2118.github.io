@@ -72,20 +72,12 @@ html:has(#shutdown[open]){overflow:hidden}
 #shutdown::backdrop{background:transparent}
 
 #shutdown[open]{background:#000}
-#shutdown #collapse{visibility:visible;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#shutdown::after{content:"";position:absolute;left:0;top:50%;width:100%;height:2px;background:white;box-shadow:0 0 12px 2px white;opacity:0;pointer-events:none}
-#shutdown div{position:relative}
-#shutdown strong{display:block;letter-spacing:.22em;font-size:clamp(15px,4vw,22px);text-shadow:0 0 10px #fff6}
-#shutdown small{display:block;margin:10px 0 24px}
-#shutdown button{float:none;padding:10px 14px}
-@media(prefers-reduced-motion:no-preference){
- body:not(.still) #shutdown[open] #collapse{animation:shutter .5s 1s forwards}
- body:not(.still) #shutdown[open]::after{animation:beam .5s 1s}
- body:not(.still) #shutdown[open] div{animation:signoff .16s 1.5s backwards}
-}
-@keyframes shutter{0%{transform:scaleY(1)}42%,100%{transform:scaleY(0)}}
-@keyframes beam{0%,27%{opacity:0}40%,50%{opacity:1;transform:scale(1,1)}78%,84%{opacity:1;transform:scale(.005,2)}100%{opacity:0;transform:scale(0,0)}}
-@keyframes signoff{from{opacity:0;transform:translateY(5px)}}
+#shutdown #collapse{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:visible}
+#reconnect{position:relative;z-index:3;float:none;font:13px monospace;color:#bbb;letter-spacing:.08em;padding:16px}
+#reconnect:hover,#reconnect:focus-visible{color:white}
+#reconnect:focus:not(:focus-visible){outline:none}
+body:has(#shutdown[open]) #planet,body:has(#shutdown[open]) #tiny{visibility:visible}
+body:has(#shutdown[open])::after{display:none}
 </style><link rel="stylesheet" href="space.css"><link rel="alternate" type="application/rss+xml" title="Engineering notes" href="/feed.xml"></head>
 <body><a class="skiplink" href="#work">Skip to projects</a><main id="home">
 <nav><strong>HU.EXE</strong><div><a href="#home"><i>F1 </i>HOME</a><a href="#work"><i>F2 </i>PROJECTS</a><button id="reach"><i>F3 </i>CONTACT</button></div></nav>
@@ -122,7 +114,7 @@ html:has(#shutdown[open]){overflow:hidden}
 </main><canvas id="planet" aria-hidden="true"></canvas><button id="skip" hidden>[ skip intro ]</button>
 <div id="rain" hidden><canvas id="drops" aria-hidden="true"></canvas><button id="endRain">[ exit · Esc ]</button></div><dialog aria-label="Contact Harshit Upadhyay"><button id="close">[ close ]</button>$ contact<a href="https://www.linkedin.com/in/harshit-upadhyay-260659296/">Message me on LinkedIn ↗</a><a href="https://github.com/Harshit-2118">GitHub / Harshit-2118 ↗</a></dialog>
 <dialog id="scene" aria-labelledby="titleScene"><header><strong id="titleScene">ORBIT</strong><button id="sceneClose">[ exit · Esc ]</button></header><canvas id="vista" aria-hidden="true"></canvas><footer><button data-scene="blackhole">[ blackhole ]</button><button data-scene="landscape">[ landscape ]</button></footer></dialog>
-<dialog id="shutdown" aria-labelledby="offline"><canvas id="collapse" aria-hidden="true"></canvas><div><strong id="offline">SESSION CLOSED</strong><small>harshit@earth:~$ logout</small><button autofocus id="reconnect">[ reconnect ]</button></div></dialog>
+<dialog id="shutdown" aria-label="Disconnected"><canvas id="collapse" aria-hidden="true"></canvas><button autofocus id="reconnect">reconnect</button></dialog>
 <script src="space.js"></script>
 <script>
 const $=s=>document.querySelector(s), canvas=$('#planet'), c=canvas.getContext('2d'), main=$('main'),skip=$('#skip'),pause=$('#pause'),reduce=matchMedia('(prefers-reduced-motion: reduce)'),dialog=$('dialog[aria-label]')
@@ -238,56 +230,73 @@ cmd.onkeydown=e=>{
 const shutdown=$('#shutdown')
 $('#exitBtn').onclick=()=>run('exit')
 $('#reconnect').onclick=()=>shutdown.close()
-function collapsePC(){
+let exitFrame,exitEffects=[]
+function resetExit(){
+ cancelAnimationFrame(exitFrame)
+ exitEffects.forEach(effect=>effect.cancel())
+ exitEffects=[]
+ $('#collapse').width=1
+}
+shutdown.addEventListener('close',resetExit)
+function disconnect(){
+ resetExit()
+ shutdown.showModal()
+ if(paused||reduce.matches)return
  const screen=$('#collapse'),ctx=screen.getContext('2d')
- const w=screen.width=innerWidth*2,h=screen.height=innerHeight*2
- const scale=Math.min(w/540,h/340,3.5)
- ctx.setTransform(scale,0,0,scale,w/2,h/2)
- const pc=[
- '  .-----------------.','  | .-------------. |','  | |             | |',
- '  | | HU.EXE  >_  | |','  | |             | |','  | \'-------------\' |',
- '  |______________o__|','        |_____|','   _____|_____|_____',
- '  / [][][][][][][] /',' /_____SPACE______/']
+ const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio,2)
+ screen.width=w*dpr;screen.height=h*dpr
+ const scale=Math.min(w/420,h/340,1.4)
+ ctx.setTransform(scale*dpr,0,0,scale*dpr,w*dpr/2,h*dpr/2)
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 8px monospace'
+ // Keep the visible slice of the document centered even at the bottom of the page.
+ for(const layer of [main,$('#stars'),canvas]){
+  const box=layer.getBoundingClientRect()
+  const origin=(w/2-box.x)+'px '+(h/2-box.y)+'px'
+  const clip='inset('+[-box.y,box.right-w,box.bottom-h,-box.x].map(v=>Math.max(0,v)+'px').join(' ')+')'
+  exitEffects.push(layer.animate([
+   {transform:'rotate(0deg) scale(1)',opacity:1},
+   {transform:'rotate(-12deg) scale(.81)',opacity:.88,offset:.38},
+   {transform:'rotate(-78deg) scale(.28)',opacity:.65,offset:.74},
+   {transform:'rotate(-195deg) scale(0)',opacity:0}
+  ].map(k=>({...k,transformOrigin:origin,clipPath:clip})),{duration:960,fill:'forwards'}))
+ }
+ exitEffects.push(shutdown.animate([{backgroundColor:'transparent'},{backgroundColor:'transparent',offset:.94},{backgroundColor:'#000'}],1000))
+ exitEffects.push($('#reconnect').animate([{opacity:0},{opacity:0}],1000))
  const start=performance.now()
  function frame(now){
   if(!shutdown.open)return
-  const t=Math.min(1,(now-start)/1000)
+  const t=Math.max(0,Math.min(1,(now-start)/1000))
   ctx.clearRect(-w/scale,-h/scale,2*w/scale,2*h/scale)
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff'
-  const cx=112*(1-t*t)
-  ctx.font='bold 8px monospace'
-  for(let i=0;i<520;i++){
-   const a=i*2.4+t*(2+i%4),r=53+(i%37)*1.8
-   const x=Math.cos(a)*r,y=Math.sin(a)*r*(i%3?.21:.88)-x*.22
-   if(Math.hypot(x,y)<42)continue
-   ctx.globalAlpha=.28+.7*(i%13)/12
-   ctx.fillText(' .:+*#'[i%6],cx+x,y)
+  if(t===1)return
+  ctx.save()
+  const size=Math.min(1,.1+t*4)*(1-Math.pow(t,8))
+  ctx.scale(size,size)
+  ctx.rotate(-.22-t*t*.65)
+  ctx.fillStyle='#000';ctx.beginPath();ctx.arc(0,0,44,0,Math.PI*2);ctx.fill()
+  ctx.fillStyle='#fff'
+  for(let i=0;i<650;i++){
+   const r=46+(i%47)*2.1,a=i*2.4-(t+t*t)*230/r
+   const x=Math.cos(a)*r,y=Math.sin(a)*r*(i%4?.22:.91)
+   if(Math.hypot(x,y)<44)continue
+   ctx.globalAlpha=.22+.78*(i%13)/12
+   ctx.fillText(' .:+*#'[i%6],x,y)
   }
   ctx.globalAlpha=1
   for(let i=0;i<76;i++){
-   const a=i*Math.PI/38+t*2
-   ctx.fillText(i%3?'*':'@',cx+42*Math.cos(a),42*Math.sin(a))
+   const a=i*Math.PI/38-t*3
+   ctx.fillText(i%3?'*':'@',44*Math.cos(a),44*Math.sin(a))
   }
-  pc.forEach((line,j)=>[...line].forEach((char,i)=>{
-   if(char===' ')return
-   const p=Math.max(0,Math.min(1,(t-.12-(21-i)*.012-j*.005)/.57))
-   if(p===1)return
-   const x=-128+(i-10)*9-cx,y=(j-5)*16
-   const a=p*p*4.6,d=1-p*p
-   ctx.font='bold '+(16-10*p)+'px monospace'
-   ctx.fillText(char,cx+(x*Math.cos(a)-y*Math.sin(a))*d,(x*Math.sin(a)+y*Math.cos(a))*d)
-  }))
-  if(t<1)collapsePC.id=requestAnimationFrame(frame)
+  ctx.restore()
+  exitFrame=requestAnimationFrame(frame)
  }
  frame(start)
 }
-shutdown.onclose=()=>{cancelAnimationFrame(collapsePC.id);$('#collapse').width=1}
 function run(s){
  s=s.toLowerCase().trim();cmd.value=''
  if(!s)return
  $('#profileArt').hidden=s!=='neofetch'
  past.push(s);if(past.length>50)past.shift();pos=past.length
- if(s==='exit'){log.textContent='';shutdown.showModal();if(!paused&&!reduce.matches)collapsePC();return}
+ if(s==='exit'){disconnect();return}
  if(s==='theme crt'||s==='theme normal')crt(s==='theme crt')
  if(s==='sudo hire-me'){$('#reach').click();return}
  if(s==='42'){log.textContent='42 — Signal received. Welcome, hitchhiker.';return}
