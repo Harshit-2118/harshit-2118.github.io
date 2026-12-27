@@ -2,10 +2,10 @@ name: Refresh public activity
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '30 0 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/activity.yml', '.github/activity.py']
+    paths: ['.github/workflows/activity.yml', '.github/activity.py', '.github/test_activity.py']
 permissions:
   contents: write
 concurrency: orbit-activity
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Test activity collection
+        run: python3 -m unittest discover -s .github -p test_activity.py
       - name: Collect public evidence and update the data branch
         run: python3 .github/activity.py
         env:

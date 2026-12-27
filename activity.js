@@ -51,7 +51,7 @@ function paint(data){
  }
  document.querySelector('#contributions span').textContent=known.size+' MERGED PULL REQUESTS'
  get('split').textContent=authored+' authored / '+co+' co-authored'
- get('stamp').textContent='GitHub snapshot · '+new Date(data.updated).toISOString().slice(0,16).replace('T',' ')+' UTC'
+ get('stamp').textContent='GitHub snapshot · '+new Date(data.updated).toISOString().slice(0,16).replace('T',' ')+' UTC'+(data.coauthor_search_complete===false?' · co-author search partial':'')
  get('publicData').hidden=false;get('scrollDays').scrollLeft=get('scrollDays').scrollWidth
 }
 let current=0
